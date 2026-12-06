@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title description">
+  <title id="title">Night Voyager decision workflow and runtime</title>
+  <desc id="description">On the same synthetic Case, the advisor confirms facts, the planner compares routes using confirmed facts and accepted evidence, the advisor reviews the draft, and the family confirms its choice. A persisted decision receipt and timeline carry into role-gated execution. Next.js BFF connects to FastAPI and PostgreSQL. A durable worker claims tasks through bounded leases and FastAPI streams authorized progress to the browser through the BFF.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0l7 4-7 4z" fill="#547571"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, "Segoe UI", sans-serif; fill: #17211f; }
+      .title { font-size: 38px; font-weight: 700; letter-spacing: -1.2px; }
+      .section { font-size: 15px; font-weight: 750; letter-spacing: 1.5px; fill: #265d58; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .body { font-size: 15px; fill: #445653; }
+      .gate { font-size: 13px; font-weight: 750; fill: #0f5c55; }
+      .box { fill: #fffdf8; stroke: #c4d1ca; }
+      .accent { fill: #e6f0eb; stroke: #95b4aa; }
+      .arrow { fill: none; stroke: #547571; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1120" height="650" rx="14" fill="#f7f3ea"/>
+  <text x="40" y="54" class="title">Night Voyager</text>
+  <text x="40" y="82" class="body">Study-abroad decisions and the systems that preserve their authority</text>
+
+  <text x="40" y="129" class="section">ONE CASE FROM INTAKE TO EXECUTION</text>
+  <g transform="translate(40 151)">
+    <rect class="accent" width="234" height="104" rx="7"/>
+    <text x="16" y="30" class="heading">Confirm facts</text>
+    <text x="16" y="54" class="body">Budget, goals and timing</text>
+    <text x="16" y="80" class="gate">ASSIGNED ADVISOR</text>
+  </g>
+  <g transform="translate(308 151)">
+    <rect class="box" width="234" height="104" rx="7"/>
+    <text x="16" y="30" class="heading">Compare routes</text>
+    <text x="16" y="54" class="body">Eligibility, cost and risks</text>
+    <text x="16" y="80" class="gate">CONFIRMED FACTS + EVIDENCE</text>
+  </g>
+  <g transform="translate(576 151)">
+    <rect class="accent" width="234" height="104" rx="7"/>
+    <text x="16" y="30" class="heading">Review the plan</text>
+    <text x="16" y="54" class="body">Approve, revise or stop</text>
+    <text x="16" y="80" class="gate">ASSIGNED ADVISOR</text>
+  </g>
+  <g transform="translate(844 151)">
+    <rect class="accent" width="236" height="104" rx="7"/>
+    <text x="16" y="30" class="heading">Confirm a decision</text>
+    <text x="16" y="54" class="body">Record choice and timeline</text>
+    <text x="16" y="80" class="gate">FAMILY</text>
+  </g>
+  <path class="arrow" d="M280 203h22"/><path class="arrow" d="M548 203h22"/><path class="arrow" d="M816 203h22"/>
+  <path class="arrow" d="M961 261v20"/>
+  <rect class="box" x="40" y="286" width="1040" height="55" rx="7"/>
+  <text x="56" y="320" class="heading">Execution on the same Case</text>
+  <text x="365" y="320" class="body">Assign next actions, record checkpoints and pause for reassessment when needed.</text>
+
+  <path d="M40 370H1080" stroke="#bdcac3"/>
+  <text x="40" y="410" class="section">RUNTIME AND DATA AUTHORITY</text>
+  <g transform="translate(40 434)">
+    <rect class="box" width="234" height="91" rx="7"/>
+    <text x="16" y="32" class="heading">Browser + Next.js BFF</text>
+    <text x="16" y="60" class="body">Role-aware workspace</text>
+  </g>
+  <g transform="translate(308 434)">
+    <rect class="box" width="234" height="91" rx="7"/>
+    <text x="16" y="32" class="heading">FastAPI + policy</text>
+    <text x="16" y="60" class="body">Authorize and validate actions</text>
+  </g>
+  <g transform="translate(576 434)">
+    <rect class="accent" width="234" height="91" rx="7"/>
+    <text x="16" y="32" class="heading">PostgreSQL</text>
+    <text x="16" y="60" class="body">Case, receipts and task events</text>
+  </g>
+  <g transform="translate(844 434)">
+    <rect class="box" width="236" height="91" rx="7"/>
+    <text x="16" y="32" class="heading">Durable worker</text>
+    <text x="16" y="60" class="body">Claims tasks with leases</text>
+  </g>
+  <path class="arrow" d="M280 479h22"/><path class="arrow" d="M548 479h22"/>
+  <path class="arrow" d="M839 479h-22"/>
+  <path class="arrow" d="M425 531v34H157v-34"/>
+  <text x="442" y="570" class="body">Authorized SSE progress</text>
+  <text x="40" y="617" class="body">v0.1.6 local synthetic release · deterministic adapters · tenant-scoped access with forced RLS</text>
+</svg>

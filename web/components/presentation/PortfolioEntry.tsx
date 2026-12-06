@@ -20,16 +20,11 @@ export function PortfolioEntry() {
           </h1>
           <p className="portfolio-hero-summary">{copy("rootSummary")}</p>
           <nav className="portfolio-hero-actions" aria-label={copy("rootNextLabel")}>
-            <a className="portfolio-primary-action" href="#product">
+            <Link className="portfolio-primary-action" href="/demo/collaboration" prefetch={false}>
+              {copy("rootDemoAction")}
+            </Link>
+            <a className="portfolio-secondary-action" href="#product">
               {copy("rootPrimaryAction")}
-            </a>
-            <a
-              className="portfolio-secondary-action"
-              href="https://github.com/iTao-AI/night-voyager"
-              rel="noreferrer"
-              target="_blank"
-            >
-              {copy("rootSecondaryAction")}
             </a>
           </nav>
         </div>
@@ -42,15 +37,10 @@ export function PortfolioEntry() {
 
       <section className="portfolio-section portfolio-reassessment" aria-labelledby="portfolio-reassessment-title">
         <div className="portfolio-section-heading">
-          <p className="portfolio-section-index">04 / {copy("rootNavRoutes")}</p>
           <h2 id="portfolio-reassessment-title">{copy("rootChapterReassessmentTitle")}</h2>
           <p>{copy("rootChapterReassessmentBody")}</p>
         </div>
         <div className="portfolio-reassessment-panel">
-          <div>
-            <p className="portfolio-panel-label">{copy("rootOutcomeLabel")}</p>
-            <p>{copy("rootPreviewReassessmentBody")}</p>
-          </div>
           <div className="portfolio-reassessment-status">
             <span aria-hidden="true" />
             <strong>{copy("workspaceHumanAuthority")}</strong>
@@ -61,7 +51,6 @@ export function PortfolioEntry() {
 
       <section className="portfolio-section portfolio-trust" aria-labelledby="portfolio-trust-title">
         <div className="portfolio-section-heading">
-          <p className="portfolio-section-index">05 / {copy("rootNavRoutes")}</p>
           <h2 id="portfolio-trust-title">{copy("rootTrustTitle")}</h2>
         </div>
         <ul className="portfolio-trust-list">
@@ -75,7 +64,6 @@ export function PortfolioEntry() {
         <div className="portfolio-section-heading">
           <p className="portfolio-section-index">{copy("rootNavEvidence")}</p>
           <h2 id="portfolio-engineering-title">{copy("rootAuthorityTitle")}</h2>
-          <p>{copy("rootClosingBody")}</p>
         </div>
         <details className="portfolio-technical-disclosure">
           <summary>{copy("workspaceTechnicalEvidence")}</summary>
@@ -85,6 +73,22 @@ export function PortfolioEntry() {
             <li>{copy("rootEvidenceItemDurable")}</li>
           </ul>
         </details>
+        <nav className="portfolio-closing-actions portfolio-evidence-actions" aria-label={copy("rootNavEvidence")}>
+          <a
+            className="portfolio-secondary-action"
+            href="https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6"
+          >
+            {copy("rootReleaseNotesAction")}
+          </a>
+          <a
+            className="portfolio-secondary-action"
+            href="https://github.com/iTao-AI/night-voyager"
+            rel="noreferrer"
+            target="_blank"
+          >
+            {copy("rootSecondaryAction")}
+          </a>
+        </nav>
       </section>
 
       <section className="portfolio-closing" aria-labelledby="portfolio-closing-title">

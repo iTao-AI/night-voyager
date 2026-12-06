@@ -37,6 +37,10 @@ describe("portfolio entry", () => {
     expect(screen.getAllByText("有条件备选").length).toBeGreaterThan(0);
     expect(screen.getAllByText("马来西亚").length).toBeGreaterThan(0);
     expect(screen.getAllByText("暂不可选").length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: "开始本地演示" })).toHaveAttribute(
+      "href",
+      "/demo/collaboration",
+    );
     expect(screen.getByRole("link", { name: "查看顾问工作流" })).toHaveAttribute(
       "href",
       "#product",
@@ -80,6 +84,10 @@ describe("portfolio entry", () => {
         name: "Move complex study-abroad planning forward with clarity.",
       }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Start the local demo" })).toHaveAttribute(
+      "href",
+      "/demo/collaboration",
+    );
     expect(screen.getByRole("link", { name: "See the advisor workflow" })).toHaveAttribute(
       "href",
       "#product",
