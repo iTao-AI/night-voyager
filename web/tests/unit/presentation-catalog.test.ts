@@ -29,7 +29,7 @@ describe("presentation catalog contract", () => {
     expect(en.rootSummary).toBe(
       "Night Voyager helps advisors organize the budgets, goals, timelines, and practical constraints scattered across conversations, then compare routes, explain recommendations, and move the next step forward. AI assists with organization and analysis; the advisor retains every consequential judgment.",
     );
-    expect(zhCN.rootPrimaryAction).toBe("查看顾问工作流");
+    expect(zhCN.rootReplayAction).toBe("回放一个留学个案");
     expect(zhCN.rootSecondaryAction).toBe("GitHub ↗");
   });
 

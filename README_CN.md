@@ -1,30 +1,52 @@
 # Night Voyager
 
-Night Voyager 帮助留学顾问把已确认事实整理成从路线比较到客户决定的清晰、可复核路径。
+[English](README.md) · [交互式个案回放](https://itao-ai.github.io/night-voyager/) · [稳定版 v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [文档索引](docs/README.md)
 
-## 体验当前本地流程
-
-当前源码提供三条使用合成数据与确定性适配器的路径：
-
-1. **修改已确认预算。** 顾问发起修订，家长提出新的首选预算与硬上限，顾问为同一 Case 确认新事实。显式启动修订规划，审核新结果及前后比较；家长再选择路线、接受预算区间与必要取舍，并明确同意。决策回执记录这些实际选择。在新的 pilot volume 中按 [已确认事实修订指南](docs/operations/customer-revision-recovery.md#revise-one-confirmed-fact) 操作。
-2. **推迟受支持的入学时间。** 单独启用可选合成 Case 后，打开 `/demo?scenario=intake-delay`。学生提出从 `2027-02` 推迟到 `2028-02`，顾问确认受支持的月份，再显式启动新规划。更新后的月份、证据与费用需要重新经过顾问审核和家长同意，最终形成决策回执与时间线。该场景仅支持这一个已登记的替代月份。按 [受控入学时间修订指南](docs/operations/controlled-intake-revision.md) 完成可选场景准备；默认 seed 不会启用此 Case。
-3. **交接已保存的重评事实。** 执行因已保存的重评而停止后，查看检查点、已记录的触发原因、日期和顾问下一步责任，再复制事实文本供人工交接。原执行仍保持停止，后续流程需要另行授权；阅读或复制不会恢复执行，也不会创建后继流程。操作步骤见 [阅读并复制已保存的交接摘要](docs/operations/plan-execution-walkthrough.md#read-and-copy-a-saved-handoff)。
-
-符合条件的终态规划 Task 使用单独的 [恢复指南](docs/operations/customer-revision-recovery.md#recover-a-qualified-failed-task)：顾问明确同意后创建新 Task，使用新的 SSE 并重新审核；原 Task 保持不变。
-
-`/` 是静态展示入口。Live 本地流程从 `/demo/collaboration` 进入 `/demo`，在决定完成后通过 `/demo/plan?case_id=<case_id>` 继续同一 Case；裸 `/demo/plan` 是独立场景。当前 source 使用 migration `0017`；已发布的 [v0.1.6 Release](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) 固定在历史 migration `0015`，不包含这些后续变化。两者都使用合成数据与确定性适配器，不构成生产部署证据。
+Night Voyager 帮助留学顾问比较路线、说清取舍，并将家庭确认的选择落实为有责任人和日期的行动计划。
 
 ## 顾问工作台概览
 
-![顾问工作台概览](docs/assets/advisor-workspace-overview.png)
+![顾问工作台基于合成个案比较澳大利亚、日本和马来西亚](docs/assets/advisor-workspace-overview.png)
 
-这张真实 Chromium 截图展示当前基于本地合成数据的顾问工作台。它是该演示的评审证据，不代表生产环境或录取结果。[展示清单](docs/evidence/advisor-showcase-manifest.json) 记录四张标准展示图的来源版本、页面状态、图像尺寸和 SHA-256。
+留学顾问团队与参与确认的学生和家长共同推进同一 Case。顾问根据已确认的事实和可追溯的证据比较可行路线。顾问审核后，家庭明确选择，系统将选择、取舍与时间线写入回执，并把同一 Case 交接到执行环节。[截图清单](docs/evidence/advisor-showcase-manifest.json)记录来源版本、页面状态、图像尺寸和 SHA-256。
 
-## 目标用户与真实问题
+回放记录了用 v0.1.6 实跑的同一合成个案。可以逐步查看预算确认、路线审核、家庭回执和暂停重评，并展开原始运行截图。需要离线查看时，可从本地仓库用浏览器打开 [`web/public/case-replay/index.html`](web/public/case-replay/index.html)。[项目作品页](https://itao-ai.github.io/my-website/#experience)
 
-Night Voyager 面向留学顾问团队，支持他们与参与确认的学生和家长共同比较日本、马来西亚和澳大利亚。真实问题不是再生成一条无法追溯的推荐，而是在事实、偏好、时间或预算变化时，让所有人都能看清哪些内容已确认、考虑过哪些路线、谁需要作出决定，以及如何安全恢复。
+## 运行稳定版演示
 
-## 五阶段工作流
+已发布的 v0.1.6 使用合成数据与确定性适配器，在本地运行。需要 Docker Desktop、Docker Compose 和 GNU Make。
+
+```bash
+git clone --branch v0.1.6 --depth 1 https://github.com/iTao-AI/night-voyager.git
+cd night-voyager
+make doctor
+make demo
+```
+
+打开 [本地咨询流程](http://127.0.0.1:3000/demo/collaboration)。按 [演示步骤](https://github.com/iTao-AI/night-voyager/blob/v0.1.6/docs/operations/collaboration-walkthrough.md) 确认合成家庭预算，在 `/demo` 显式启动规划。完成路线比较和顾问审核后，以家长身份确认，查看回执和时间线，再把同一 Case 带入执行。结束后运行 `make down`。
+
+| 可以看什么 | 演示内容 |
+| --- | --- |
+| [顾问路线比较](docs/assets/advisor-workspace-overview.png) | 示例个案中，澳大利亚在预算条件下推荐，日本有条件备选，马来西亚暂不可选。 |
+| [家庭决策回执与时间线](docs/assets/advisor-normal-path.png) | 家庭选择先写入回执，再把同一 Case 交接到执行。 |
+| [独立阻塞执行场景](docs/assets/advisor-blocked-recovery.png) | 顾问可暂停当前检查点，并要求重新评估。 |
+| [移动端路线比较](docs/assets/advisor-workspace-mobile.png) | 在标准 390x844 视口读取路线差异和证据。 |
+
+[稳定版实跑记录](docs/evidence/product-demo-v0.1.6.md)
+
+## 当前源码的后续流程
+
+默认分支使用 migration `0017`，已发布的 v0.1.6 使用 `0015`。以下能力在发布后加入，沿用本地合成演示环境。
+
+- **修改已确认预算。** 顾问发起修订，核验家长提出的新预算，重跑规划并审查前后比较。随后由家长明确接受预算区间和必要取舍。[预算修订步骤](docs/operations/customer-revision-recovery.md#revise-one-confirmed-fact)
+- **推迟受支持的入学时间。** 单独启用可选 Case 后打开 `/demo?scenario=intake-delay`。学生提出从 `2027-02` 到 `2028-02` 的受支持变更，顾问确认月份后启动新规划。[可选场景准备](docs/operations/controlled-intake-revision.md)
+- **恢复符合条件的终态任务。** 顾问授权新任务和 SSE 流，并重新审核。[任务恢复步骤](docs/operations/customer-revision-recovery.md#recover-a-qualified-failed-task)
+- **交接已保存的重评。** 复制检查点、触发原因、日期和顾问下一步责任。当前执行保持停止，后续流程另行授权。[重评交接步骤](docs/operations/plan-execution-walkthrough.md#read-and-copy-a-saved-handoff)
+
+<details>
+<summary>判断原则与截图说明</summary>
+
+### 五阶段工作流
 
 1. **确认事实：** 将已确认事实与对话草稿、待核实假设分开。
 2. **比较路线：** 后续规划只使用明确确认的事实，按个案约束比较具备条件的路线。
@@ -32,35 +54,26 @@ Night Voyager 面向留学顾问团队，支持他们与参与确认的学生和
 4. **客户确认：** 保留客户的责任和明确选择。
 5. **记录结果并提供下一步交接：** 持久化决策回执与行动时间线，并提供现有的角色受限入口，让同一 Case 可以继续进入执行工作区。
 
-## 正常路径与阻塞恢复
-
-![顾问正常路径](docs/assets/advisor-normal-path.png)
-
-已提交的 `advisor-normal-path.png` 是同一咨询个案的回执与行动时间线交接帧：路线研判、顾问审核和客户确认完成后，现有主操作会在 `/demo/plan?case_id=<case_id>` 把同一 Case 继续带入由服务器推导、按角色限制的执行工作区。裸 `/demo/plan` 仍是单独设置的 Happy / Blocked 场景，不承接这个 Case 或 session。
-
-![顾问阻塞恢复](docs/assets/advisor-blocked-recovery.png)
-
-阻塞帧展示一个单独设置的确定性执行场景：当方案前提或预算发生变化，导致检查点受阻时，工作流回到顾问重新评估或安全停止。它不表示前一咨询个案会延续到这个独立场景，也不代表生产结果。
-
-![移动端顾问工作台](docs/assets/advisor-workspace-mobile.png)
-
-移动帧展示同一个真实路线研判工作台在标准 390x844 视口下的呈现。四张展示图对应概览、正常路径、阻塞恢复和移动端视图。
-
 ## 三个产品判断
 
 - **事实先于规划：** 已确认事实与对话草稿分开保存；后续规划只使用明确确认的事实。
 - **建议不能替代责任：** 智能助手可以分析并提出建议，但承担责任的决定和行动仍由顾问与客户负责，不能由模型代替。
 - **变化时保留恢复入口：** 当方案前提发生变化或执行受阻时，保留版本、回执和恢复入口，不沿用过期状态继续执行。
 
-## 快速开始、架构与发布
+已提交的 `advisor-normal-path.png` 是同一咨询个案的回执与行动时间线交接帧：路线研判、顾问审核和客户确认完成后，现有主操作会在 `/demo/plan?case_id=<case_id>` 把同一 Case 继续带入由服务器推导、按角色限制的执行工作区。裸 `/demo/plan` 仍是单独设置的 Happy / Blocked 场景，不承接这个 Case 或 session。
 
-- **快速开始：** 运行 `make help`、`make doctor`、`make demo` 与 `make proof`，然后打开 `http://127.0.0.1:3000/`。
-- **架构：** 阅读 [架构与里程碑历史](DESIGN.md) 与 [文档索引](docs/README.md)。
-- **发布：** [v0.1.6 发布说明](docs/releases/v0.1.6.md) 与 [v0.1.6 发布验证指南](docs/how-to/verify-v0.1.6-release.md) 说明当前 local synthetic portfolio release；当前 source 的预算修订、受控入学时间修订、终态恢复与已保存重评摘要属于后续变更。
+阻塞帧展示一个单独设置的确定性执行场景：当方案前提或预算发生变化，导致检查点受阻时，工作流回到顾问重新评估或安全停止。它不表示前一咨询个案会延续到这个独立场景，也不代表生产结果。
+
+</details>
 
 ## 详细证明
 
-当前 runtime、contracts、authority boundaries 与 release evidence 继续保留在下方。历史视觉资产仍用于 proof 与 context，但不再作为 README 首层画廊。
+### 架构
+
+![同一 Case 经过人工确认和确定性流程，由 Next.js、FastAPI 与 PostgreSQL 支撑](docs/assets/night-voyager-architecture.svg)
+
+浏览器通过 Next.js BFF 访问 FastAPI。确定性规则与 PostgreSQL 的租户权限约束个案、审批和回执。持久化任务由 worker 执行，进度通过授权 SSE 返回。[架构与权责](DESIGN.md) · [v0.1.6 验证](docs/how-to/verify-v0.1.6-release.md)
+
 
 当前 release boundary 是 v0.1.6：local synthetic、provider-free 的 portfolio release。v0.1.6 已发布，尚未部署。Night Voyager 仍是面向留学顾问的 AI 协作平台，展示 reference-driven advisor-centered root 与三个 demo route 共享的 workspace shell。root 是 static presentation evidence，demo route 则是 local synthetic、provider-free。same-Case execution continuation 已在当前 default branch 通过 PR #103 合并。它仍是 local synthetic、provider-free，已纳入 v0.1.6，仍未部署。presentation-only root 不发起 API、session、task 或 EventSource。
 

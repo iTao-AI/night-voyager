@@ -1,30 +1,50 @@
 # Night Voyager
 
-Night Voyager helps study-abroad advisors turn confirmed facts into a clear, reviewable path from route comparison to client decision.
+[简体中文](README_CN.md) · [Interactive case replay](https://itao-ai.github.io/night-voyager/?lang=en) · [Stable release v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [Documentation](docs/README.md)
 
-## Try the current local workflows
+Night Voyager helps study-abroad advisors compare routes, explain the trade-offs, and carry a family's decision into a plan with named owners and dates.
 
-The current source offers three paths using synthetic data and deterministic adapters:
+![Synthetic advisor workspace comparing Australia, Japan, and Malaysia](docs/assets/advisor-workspace-overview.png)
 
-1. **Change the confirmed budget.** The advisor requests a revision, the parent proposes a new preferred budget and hard ceiling, and the advisor confirms the fact for the same Case. Explicitly start revised planning and review its new result and comparison. The parent then chooses a route, accepts a budget interval and required trade-offs, and gives consent; the receipt records those actual choices. Follow the [confirmed-fact revision walkthrough](docs/operations/customer-revision-recovery.md#revise-one-confirmed-fact) on a fresh pilot volume.
-2. **Defer a supported intake.** Separately enable the opt-in synthetic Case, then open `/demo?scenario=intake-delay`. The student proposes moving from `2027-02` to `2028-02`; the advisor confirms the supported month and explicitly starts new planning. The updated month, evidence and cost lead to fresh advisor review and parent consent, with a decision receipt and timeline. This scenario is limited to that registered alternate. Follow the [controlled intake revision walkthrough](docs/operations/controlled-intake-revision.md), including its opt-in preparation; default seeding does not enable this Case.
-3. **Hand off a saved reassessment.** When execution stops for a saved reassessment, read the checkpoint, recorded trigger, dates and next advisor responsibility, then copy the facts as text for a human handoff. The existing execution stays stopped, and any next workflow requires separate authorization; reading or copying does not resume it or create a successor. Follow [Read and copy a saved handoff](docs/operations/plan-execution-walkthrough.md#read-and-copy-a-saved-handoff).
+The advisor uses confirmed information and traceable evidence to compare eligible routes. After advisor review, the family makes its own choice. Night Voyager records the decision, its trade-offs and the timeline for continuing the same case. [Screenshot provenance](docs/evidence/advisor-showcase-manifest.json)
 
-For a qualified terminal planning task, the separate [recovery walkthrough](docs/operations/customer-revision-recovery.md#recover-a-qualified-failed-task) requires advisor consent, a fresh Task/SSE stream and fresh review; the original task remains unchanged.
+The browser replay follows one recorded v0.1.6 synthetic case through budget confirmation, route review, the family receipt, and the pause for reassessment. It serves recorded states and original screenshots. To view it offline, open [`web/public/case-replay/index.html`](web/public/case-replay/index.html) from a local checkout. [Project portfolio](https://itao-ai.github.io/my-website/#experience)
 
-`/` is a static presentation entry. The live local flow starts at `/demo/collaboration` and continues the same Case through `/demo`, then `/demo/plan?case_id=<case_id>` after a decision. Bare `/demo/plan` is an independent scenario. Current source uses migration `0017`; the published [v0.1.6 release](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) is historical migration `0015` and does not include these subsequent changes. Both use synthetic data and deterministic adapters; neither establishes a production deployment.
+## Run the stable demo
 
-## Advisor workspace overview
+The published v0.1.6 runs locally with synthetic data and deterministic adapters. Install Docker Desktop with Compose and use GNU Make.
 
-![Advisor workspace overview](docs/assets/advisor-workspace-overview.png)
+```bash
+git clone --branch v0.1.6 --depth 1 https://github.com/iTao-AI/night-voyager.git
+cd night-voyager
+make doctor
+make demo
+```
 
-This real Chromium frame shows the current local synthetic advisor workspace. It is review evidence for a self-contained demo, not production or admissions-outcome proof. The [showcase manifest](docs/evidence/advisor-showcase-manifest.json) records the source revision, page state, image dimensions, and SHA-256 for all four canonical assets.
+Open [the local consultation](http://127.0.0.1:3000/demo/collaboration). Follow the [guided walkthrough](https://github.com/iTao-AI/night-voyager/blob/v0.1.6/docs/operations/collaboration-walkthrough.md) to confirm a synthetic family budget, then start planning explicitly on `/demo`. Review the route analysis, switch to the parent role to confirm the decision, and use the receipt and timeline to continue that same case into execution. Run `make down` when finished.
 
-## Who it is for and the real problem
+| What to inspect | What the demo shows |
+| --- | --- |
+| [Advisor route comparison](docs/assets/advisor-workspace-overview.png) | Australia is recommended with a budget condition, Japan is a conditional alternative, and Malaysia is blocked in the example case. |
+| [Family decision receipt and timeline](docs/assets/advisor-normal-path.png) | The recorded choice precedes the handoff into execution on the same case. |
+| [Independent blocked execution](docs/assets/advisor-blocked-recovery.png) | The advisor can stop the checkpoint for reassessment. |
+| [Mobile route comparison](docs/assets/advisor-workspace-mobile.png) | The comparison and evidence remain readable on a 390px-wide display. |
 
-Night Voyager is for study-abroad advisor teams comparing Japan, Malaysia, and Australia with the students and parents involved in a case. The real problem is keeping the decision path clear when facts, preferences, timing, or budget change: people need to see what was confirmed, what was considered, who must decide, and how to recover safely.
+[Representative run on the published release](docs/evidence/product-demo-v0.1.6.md)
 
-## Five-stage workflow
+## Current-source workflows
+
+The default branch uses migration `0017`. The published v0.1.6 uses `0015`. The following workflows were added after the release and use the same local synthetic setup.
+
+- **Change a confirmed budget.** Request a revision, confirm the proposed budget as the assigned advisor, then rerun planning and review the comparison. The parent explicitly accepts a budget interval and required trade-offs. [Budget revision walkthrough](docs/operations/customer-revision-recovery.md#revise-one-confirmed-fact)
+- **Defer a supported intake.** Enable the opt-in synthetic case at `/demo?scenario=intake-delay`. The student proposes the supported move from `2027-02` to `2028-02`, then the advisor confirms the month and starts new planning. [Controlled intake setup](docs/operations/controlled-intake-revision.md)
+- **Recover a qualified terminal task.** The advisor authorizes a fresh task and SSE stream, followed by fresh review. [Task recovery walkthrough](docs/operations/customer-revision-recovery.md#recover-a-qualified-failed-task)
+- **Hand off a saved reassessment.** Copy the checkpoint, trigger, dates and next advisor responsibility while execution remains stopped awaiting separate authorization. [Saved handoff walkthrough](docs/operations/plan-execution-walkthrough.md#read-and-copy-a-saved-handoff)
+
+<details>
+<summary>How the workflow holds together</summary>
+
+### Five-stage workflow
 
 1. **Confirm facts:** separate confirmed facts from dialogue drafts and assumptions.
 2. **Compare routes:** use only explicit facts to compare eligible routes against the case constraints.
@@ -32,35 +52,26 @@ Night Voyager is for study-abroad advisor teams comparing Japan, Malaysia, and A
 4. **Client confirmation:** keep the client’s responsibility and explicit choice visible.
 5. **Record the outcome and offer the next handoff:** preserve the decision receipt and action timeline, and offer the existing role-gated entry so the same case can continue into the execution workspace.
 
-## Normal path and blocked recovery
-
-![Advisor normal path](docs/assets/advisor-normal-path.png)
-
-The committed `advisor-normal-path.png` is the receipt and action-timeline handoff frame for the same consultation case: after route analysis, advisor review, and client confirmation, the existing primary action continues that same Case at `/demo/plan?case_id=<case_id>` in the server-derived, role-gated execution workspace. Bare `/demo/plan` remains an independently seeded Happy / Blocked scenario and does not carry the Case or session forward.
-
-![Advisor blocked recovery](docs/assets/advisor-blocked-recovery.png)
-
-The blocked frame shows an independently seeded deterministic execution scenario: a premise or budget change blocks the checkpoint, and the workflow returns to advisor reassessment or a safe stop. It does not carry the preceding case into this independent scenario or imply a production outcome.
-
-![Advisor workspace on mobile](docs/assets/advisor-workspace-mobile.png)
-
-The mobile frame shows the same real route-analysis workspace at the standard 390x844 mobile size. The four frames cover the overview, normal, blocked, and mobile views of this showcase.
-
 ## Three product judgments
 
 - **Facts before planning:** Confirmed facts are kept separate from dialogue drafts; planning consumes only explicit facts.
 - **Recommendations do not replace responsibility:** The Agent analyzes and recommends, but responsibility-bearing decisions and actions remain with the advisor and client, not the model.
 - **Recover instead of continuing stale state:** When premises change or execution is blocked, preserve versions, receipts, and recovery entry points instead of continuing with stale state.
 
-## Quickstart, architecture, and release
+The committed `advisor-normal-path.png` is the receipt and action-timeline handoff frame for the same consultation case: after route analysis, advisor review, and client confirmation, the existing primary action continues that same Case at `/demo/plan?case_id=<case_id>` in the server-derived, role-gated execution workspace. Bare `/demo/plan` remains an independently seeded Happy / Blocked scenario and does not carry the Case or session forward.
 
-- **Quickstart:** run `make help`, `make doctor`, `make demo`, and `make proof`; then open `http://127.0.0.1:3000/`.
-- **Architecture:** read the [architecture and milestone history](DESIGN.md) and the [documentation index](docs/README.md).
-- **Release:** the [v0.1.6 release notes](docs/releases/v0.1.6.md) and [release verification guide](docs/how-to/verify-v0.1.6-release.md) describe the current local synthetic portfolio release; current-source budget revision, controlled intake revision, terminal recovery and saved reassessment summaries are subsequent changes.
+The blocked frame shows an independently seeded deterministic execution scenario: a premise or budget change blocks the checkpoint, and the workflow returns to advisor reassessment or a safe stop. It does not carry the preceding case into this independent scenario or imply a production outcome.
+
+</details>
 
 ## Detailed proof
 
-The current runtime, contracts, authority boundaries, and release evidence remain below. Historical visual assets are retained for proof and context, but are no longer the README first layer.
+### Architecture
+
+![One case across two human decisions and a durable workflow on Next.js, FastAPI, and PostgreSQL](docs/assets/night-voyager-architecture.svg)
+
+The Next.js BFF connects the browser to FastAPI. Deterministic policy and tenant-scoped PostgreSQL records govern the case, approvals and receipts. A durable worker runs the planning task, and authorized SSE reports progress. [Architecture and authority](DESIGN.md) · [v0.1.6 verification](docs/how-to/verify-v0.1.6-release.md)
+
 
 The current release boundary is v0.1.6, a local synthetic and provider-free portfolio release. v0.1.6 is published and not deployed. Night Voyager remains an AI collaboration platform for study-abroad advisors. The current release presents the reference-driven advisor-centered root and three demo routes through one shared workspace shell. The root is static presentation evidence, while the demo routes are local synthetic and provider-free. The connected same-Case execution continuation is merged on the current default branch in PR #103. It remains local synthetic and provider-free, is included in v0.1.6 and is not deployed. The presentation-only root performs no API, session, task, or EventSource work.
 

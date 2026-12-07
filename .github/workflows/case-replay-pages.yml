@@ -1,0 +1,58 @@
+name: Publish Night Voyager case replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full SHA of the verified main commit
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: case-replay-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Stage only the recorded case files
+        shell: bash
+        env:
+          EXPECTED_COMMIT: ${{ inputs.commit }}
+        run: |
+          test "$EXPECTED_COMMIT" = "$GITHUB_SHA"
+          replay_dir=web/public/case-replay
+          mkdir pages
+          for file in index.html replay.css replay.js confirmed-budget.png advisor-review.png decision-receipt.png reassessment.png; do
+            test -f "$replay_dir/$file"
+            test ! -L "$replay_dir/$file"
+            install -m 0644 "$replay_dir/$file" "pages/$file"
+          done
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: pages
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy static replay
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

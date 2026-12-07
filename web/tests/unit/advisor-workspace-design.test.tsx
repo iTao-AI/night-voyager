@@ -33,7 +33,7 @@ describe("advisor workspace presentation contract", () => {
     expect(zhCN.rootSummary).toBe(
       "Night Voyager 帮助顾问把散落在对话里的预算、目标、时间和现实条件整理清楚，再据此比较不同路线、说明推荐理由，并推进下一步。AI 协助整理与分析，关键判断仍由顾问完成。",
     );
-    expect(zhCN.rootPrimaryAction).toBe("查看顾问工作流");
+    expect(zhCN.rootReplayAction).toBe("回放一个留学个案");
     expect(zhCN.rootSecondaryAction).toBe("GitHub ↗");
 
     expect(en.documentTitle).toBe(
@@ -49,7 +49,7 @@ describe("advisor workspace presentation contract", () => {
     expect(en.rootSummary).toBe(
       "Night Voyager helps advisors organize the budgets, goals, timelines, and practical constraints scattered across conversations, then compare routes, explain recommendations, and move the next step forward. AI assists with organization and analysis; the advisor retains every consequential judgment.",
     );
-    expect(en.rootPrimaryAction).toBe("See the advisor workflow");
+    expect(en.rootReplayAction).toBe("Replay a study-abroad case");
     expect(en.rootSecondaryAction).toBe("GitHub ↗");
   });
 
@@ -132,7 +132,7 @@ describe("advisor workspace presentation contract", () => {
     expect(screen.getByRole("heading", { level: 1, name: zhCN.rootTitle })).toBeInTheDocument();
     expect(screen.getAllByText(zhCN.rootEyebrow)).toHaveLength(2);
     expect(screen.getAllByText(/为留学顾问打造的 AI 协作平台/).length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: zhCN.rootPrimaryAction })).toHaveAttribute("href", "#product");
+    expect(screen.getByRole("link", { name: zhCN.rootReplayAction })).toHaveAttribute("href", "/case-replay/index.html");
     expect(screen.getByRole("link", { name: zhCN.rootSecondaryAction })).toHaveAttribute(
       "href",
       "https://github.com/iTao-AI/night-voyager",

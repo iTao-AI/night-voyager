@@ -6,7 +6,8 @@ Night Voyager is an evidence-grounded study-abroad decision workflow. The curren
 
 The current visual authority is the [reference-driven presentation spec](docs/superpowers/specs/2026-08-14-reference-driven-presentation.md) and [implementation plan](docs/superpowers/plans/2026-08-14-reference-driven-presentation.md). The public root projects `¥300,000–400,000`; the connected form suggests `¥305,500–400,000`, while the immutable receipt reflects the parent's explicit accepted interval; `/demo/plan?case_id=<case_id>` is the connected continuation and bare/`scenario` routes are independently seeded scenarios.
 
-- **Portfolio entry:** `/` (hero action to `#product`, closing complete-flow action to `/demo/collaboration`, route-evidence navigation to `#route-atlas`)
+- **Portfolio entry:** `/` (hero primary action to `/case-replay/index.html`, hero secondary action to `/demo/collaboration`, closing complete-flow action to `/demo/collaboration`, route-evidence navigation to `#route-atlas`)
+- **Offline case replay:** `/case-replay/index.html` (same-case stable-release captures and presentation-only step navigation, also available directly from the checkout)
 - **Complete governed walkthrough:** `/demo/collaboration` -> read-only same-Case handoff -> explicit task action on `/demo`
 - **Advisor route-analysis and client-confirmation surface:** `/demo`
 - **Governed plan-execution route:** `/demo/plan?case_id=<case_id>` for the connected
