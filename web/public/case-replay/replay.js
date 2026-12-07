@@ -20,8 +20,9 @@ const localeLink = document.querySelector("#locale");
 localeLink.lang = english ? "zh-CN" : "en";
 localeLink.hreflang = localeLink.lang;
 
-function showCurrentStep(moveFocus) {
-  const current = steps.find(({ id }) => window.location.hash === `#${id}`) ?? steps[0];
+function showCurrentStep(moveFocus = false) {
+  const requestedStep = steps.find(({ id }) => window.location.hash === `#${id}`);
+  const current = requestedStep ?? steps[0];
   steps.forEach((step) => {
     step.hidden = step !== current;
   });
@@ -41,11 +42,21 @@ function showCurrentStep(moveFocus) {
   }
   localeLink.href = localeUrl.href;
 
-  if (moveFocus) {
-    current.querySelector("h2").focus({ preventScroll: true });
-    current.scrollIntoView({ block: "nearest" });
+  if (requestedStep || moveFocus) {
+    const focusHeading = () => {
+      current.querySelector("h2").focus({ preventScroll: true });
+      current.scrollIntoView({ block: "nearest" });
+    };
+    focusHeading();
+
+    // A native fragment jump during load can return focus to the body.
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", () => {
+        if (!current.hidden && document.activeElement === document.body) focusHeading();
+      }, { once: true });
+    }
   }
 }
 
-showCurrentStep(false);
+showCurrentStep();
 window.addEventListener("hashchange", () => showCurrentStep(true));

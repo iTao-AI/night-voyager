@@ -351,3 +351,22 @@ test("opens the same-case replay from the portfolio without creating a demo sess
   await expect(paused.getByText("顾问重评 · 等待另行授权")).toBeVisible();
   expect(serviceRequests).toEqual([]);
 });
+
+test("focuses the selected replay heading when keyboard navigation precedes script load", async ({ page }) => {
+  const script = Promise.withResolvers<void>();
+  await page.route("**/case-replay/replay.js", async (route) => {
+    await script.promise;
+    await route.continue();
+  });
+
+  try {
+    await page.goto("/case-replay/index.html", { waitUntil: "commit" });
+    await page.getByRole("link", { name: "查看顾问确认" }).press("Enter");
+    await expect(page).toHaveURL(/#confirmed$/);
+  } finally {
+    script.resolve();
+  }
+
+  await page.waitForLoadState("load");
+  await expect(page.getByRole("heading", { name: "指定顾问确认，把预算写入个案" })).toBeFocused();
+});
