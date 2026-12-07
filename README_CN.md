@@ -1,6 +1,6 @@
 # Night Voyager
 
-[English](README.md) · [稳定版 v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [文档索引](docs/README.md)
+[English](README.md) · [交互式个案回放](https://itao-ai.github.io/night-voyager/) · [稳定版 v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [文档索引](docs/README.md)
 
 Night Voyager 帮助留学顾问比较路线、说清取舍，并将家庭确认的选择落实为有责任人和日期的行动计划。
 
@@ -10,7 +10,7 @@ Night Voyager 帮助留学顾问比较路线、说清取舍，并将家庭确认
 
 留学顾问团队与参与确认的学生和家长共同推进同一 Case。顾问根据已确认的事实和可追溯的证据比较可行路线。顾问审核后，家庭明确选择，系统将选择、取舍与时间线写入回执，并把同一 Case 交接到执行环节。[截图清单](docs/evidence/advisor-showcase-manifest.json)记录来源版本、页面状态、图像尺寸和 SHA-256。
 
-从本地仓库用浏览器打开 [`web/public/case-replay/index.html`](web/public/case-replay/index.html)，即可逐步回看 v0.1.6 同一合成个案的预算确认、路线审核、家庭回执和暂停重评。回放无需安装环境。
+回放记录了用 v0.1.6 实跑的同一合成个案。可以逐步查看预算确认、路线审核、家庭回执和暂停重评，并展开原始运行截图。需要离线查看时，可从本地仓库用浏览器打开 [`web/public/case-replay/index.html`](web/public/case-replay/index.html)。[项目作品页](https://itao-ai.github.io/my-website/#experience)
 
 ## 运行稳定版演示
 

@@ -1,6 +1,6 @@
 # Night Voyager
 
-[简体中文](README_CN.md) · [Stable release v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [Documentation](docs/README.md)
+[简体中文](README_CN.md) · [Interactive case replay](https://itao-ai.github.io/night-voyager/?lang=en) · [Stable release v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [Documentation](docs/README.md)
 
 Night Voyager helps study-abroad advisors compare routes, explain the trade-offs, and carry a family's decision into a plan with named owners and dates.
 
@@ -8,7 +8,7 @@ Night Voyager helps study-abroad advisors compare routes, explain the trade-offs
 
 The advisor uses confirmed information and traceable evidence to compare eligible routes. After advisor review, the family makes its own choice. Night Voyager records the decision, its trade-offs and the timeline for continuing the same case. [Screenshot provenance](docs/evidence/advisor-showcase-manifest.json)
 
-Open [`web/public/case-replay/index.html`](web/public/case-replay/index.html) from a local checkout in your browser to step through a recorded v0.1.6 synthetic case. The replay covers budget confirmation, route review, the family receipt, and the pause for reassessment. No setup is needed for the replay.
+The browser replay follows one recorded v0.1.6 synthetic case through budget confirmation, route review, the family receipt, and the pause for reassessment. It serves recorded states and original screenshots. To view it offline, open [`web/public/case-replay/index.html`](web/public/case-replay/index.html) from a local checkout. [Project portfolio](https://itao-ai.github.io/my-website/#experience)
 
 ## Run the stable demo
 

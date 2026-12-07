@@ -15,6 +15,8 @@ The Chromium run followed the published [collaboration walkthrough](https://gith
 
 The browser caption and budget values describe this synthetic case. For the release gates and reproduction steps, see the [v0.1.6 verification guide](../how-to/verify-v0.1.6-release.md).
 
-## Offline replay
+## Static replay
 
-Open [the static replay file](../../web/public/case-replay/index.html) in a browser from the checkout. Its four expandable screenshots are from the representative Chromium run above, with the retained budget, route comparison, receipt and reassessment read out as text. Step changes are local viewing navigation. The stable release archive and its instructions still reproduce the live local workflow.
+Open the [public replay](https://itao-ai.github.io/night-voyager/) or open [the same file](../../web/public/case-replay/index.html) in a browser from the checkout. Its four expandable screenshots come from the representative Chromium run above. Use the steps to read the recorded budget, route comparison, receipt and reassessment. The stable release archive and its instructions reproduce the live local workflow.
+
+GitHub Pages serves the seven replay assets under `web/public/case-replay/`. After CI passes on the commit at the tip of `main`, dispatch `gh workflow run case-replay-pages.yml --ref main -f commit=<verified-main-sha>` with its full SHA. The workflow requires that SHA and publishes only the listed files.
