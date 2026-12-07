@@ -7,7 +7,8 @@ import { PortfolioStory } from "./PortfolioStory";
 import { AdvisorWorkspacePreview } from "./AdvisorWorkspacePreview";
 
 export function PortfolioEntry() {
-  const { copy } = usePresentation();
+  const { copy, locale } = usePresentation();
+  const replayPath = locale === "en" ? "/case-replay/index.html?lang=en" : "/case-replay/index.html";
 
   return (
     <article className="portfolio-entry" aria-labelledby="portfolio-title">
@@ -20,12 +21,12 @@ export function PortfolioEntry() {
           </h1>
           <p className="portfolio-hero-summary">{copy("rootSummary")}</p>
           <nav className="portfolio-hero-actions" aria-label={copy("rootNextLabel")}>
-            <Link className="portfolio-primary-action" href="/demo/collaboration" prefetch={false}>
+            <a className="portfolio-primary-action" href={replayPath}>
+              {copy("rootReplayAction")}
+            </a>
+            <Link className="portfolio-secondary-action" href="/demo/collaboration" prefetch={false}>
               {copy("rootDemoAction")}
             </Link>
-            <a className="portfolio-secondary-action" href="#product">
-              {copy("rootPrimaryAction")}
-            </a>
           </nav>
         </div>
         <div className="portfolio-hero-product" aria-label={copy("rootPreviewTitle")}>

@@ -14,3 +14,7 @@ Night Voyager v0.1.6 exercises this workflow locally with synthetic data and det
 The Chromium run followed the published [collaboration walkthrough](https://github.com/iTao-AI/night-voyager/blob/v0.1.6/docs/operations/collaboration-walkthrough.md). It used the repository's `fact-to-plan.spec.ts` assertions, added screenshots, and confirmed the family's checkbox with the keyboard. The published database verifiers `verify_fact_to_plan_flow.py` and `verify_connected_plan_execution_flow.py` passed against the same run.
 
 The browser caption and budget values describe this synthetic case. For the release gates and reproduction steps, see the [v0.1.6 verification guide](../how-to/verify-v0.1.6-release.md).
+
+## Offline replay
+
+Open [the static replay file](../../web/public/case-replay/index.html) in a browser from the checkout. Its four expandable screenshots are from the representative Chromium run above, with the retained budget, route comparison, receipt and reassessment read out as text. Step changes are local viewing navigation. The stable release archive and its instructions still reproduce the live local workflow.

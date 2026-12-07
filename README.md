@@ -8,6 +8,8 @@ Night Voyager helps study-abroad advisors compare routes, explain the trade-offs
 
 The advisor uses confirmed information and traceable evidence to compare eligible routes. After advisor review, the family makes its own choice. Night Voyager records the decision, its trade-offs and the timeline for continuing the same case. [Screenshot provenance](docs/evidence/advisor-showcase-manifest.json)
 
+Open [`web/public/case-replay/index.html`](web/public/case-replay/index.html) from a local checkout in your browser to step through a recorded v0.1.6 synthetic case. The replay covers budget confirmation, route review, the family receipt, and the pause for reassessment. No setup is needed for the replay.
+
 ## Run the stable demo
 
 The published v0.1.6 runs locally with synthetic data and deterministic adapters. Install Docker Desktop with Compose and use GNU Make.

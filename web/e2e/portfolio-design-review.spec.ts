@@ -328,3 +328,26 @@ test("keeps the English route preview truthful without runtime image dependencie
   await expectRootRows(page, "en");
   await expect(page.locator("main img")).toHaveCount(0);
 });
+
+test("opens the same-case replay from the portfolio without creating a demo session", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const serviceRequests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/api/")) serviceRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "回放一个留学个案" }).click();
+  await expect(page.getByRole("heading", { name: "家长提出预算，等待顾问确认" })).toBeVisible();
+  await page.getByRole("link", { name: "查看顾问确认" }).press("Enter");
+  await expect(page.getByRole("heading", { name: "指定顾问确认，把预算写入个案" })).toBeFocused();
+  await page.getByRole("link", { name: "查看规划结果" }).click();
+  await expect(page.getByText("有条件备选", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "查看家庭确认后的回执" }).click();
+  await page.getByRole("link", { name: "查看执行受阻后发生了什么" }).click();
+  const paused = page.getByRole("region", { name: "材料准备受阻，当前执行暂停" });
+  await expect(paused.getByText("CNY 305,500–400,000", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(paused.getByText("顾问重评 · 等待另行授权")).toBeVisible();
+  expect(serviceRequests).toEqual([]);
+});

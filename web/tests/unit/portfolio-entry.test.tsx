@@ -41,9 +41,9 @@ describe("portfolio entry", () => {
       "href",
       "/demo/collaboration",
     );
-    expect(screen.getByRole("link", { name: "查看顾问工作流" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "回放一个留学个案" })).toHaveAttribute(
       "href",
-      "#product",
+      "/case-replay/index.html",
     );
     expect(screen.getByRole("link", { name: "GitHub ↗" })).toHaveAttribute(
       "href",
@@ -88,9 +88,9 @@ describe("portfolio entry", () => {
       "href",
       "/demo/collaboration",
     );
-    expect(screen.getByRole("link", { name: "See the advisor workflow" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Replay a study-abroad case" })).toHaveAttribute(
       "href",
-      "#product",
+      "/case-replay/index.html?lang=en",
     );
     expect(screen.getByRole("link", { name: "GitHub ↗" })).toHaveAttribute(
       "href",

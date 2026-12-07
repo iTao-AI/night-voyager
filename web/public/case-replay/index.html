@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="跟随一个合成留学个案，回放事实确认、方案比较、家庭回执和执行暂停。">
+  <title data-en="Night Voyager · Study-abroad case replay">Night Voyager · 留学个案回放</title>
+  <link rel="stylesheet" href="replay.css">
+  <script src="replay.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="wordmark" href="https://github.com/iTao-AI/night-voyager">Night Voyager</a>
+    <nav class="header-links" aria-label="Language and source" lang="en">
+      <a href="?lang=en" id="locale" hreflang="en" data-en="简体中文">English</a>
+      <a href="https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6">v0.1.6</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <p class="kicker" data-en="REPLAY · SYNTHETIC CASE">离线回放 · 合成个案</p>
+      <h1 data-en="A plan with a decision trail.">一份留学计划，<br>怎样走到执行？</h1>
+      <p class="lede" data-en="Follow one case from a family proposal to a confirmed decision, then see what happens when execution gets blocked.">跟着同一个案，从家长提出预算走到家庭确认。再看看执行碰到阻塞时，谁接手，什么会留下。</p>
+    </div>
+
+    <nav class="progress" data-en-label="Replay steps" aria-label="回放步骤">
+      <ol>
+        <li><a href="#proposal" data-en="Budget proposal">预算提案</a></li>
+        <li><a href="#confirmed" data-en="Verified fact">顾问确认</a></li>
+        <li><a href="#routes" data-en="Route review">路线对比</a></li>
+        <li><a href="#receipt" data-en="Family receipt">家庭回执</a></li>
+        <li><a href="#paused" data-en="Pause and handoff">暂停与交接</a></li>
+      </ol>
+    </nav>
+
+    <section class="step" id="proposal" aria-labelledby="heading-proposal">
+      <div class="narrative">
+        <p class="state pending" data-en="Awaiting advisor confirmation">待顾问确认</p>
+        <h2 id="heading-proposal" tabindex="-1" data-en="The parent proposes a budget.">家长提出预算，等待顾问确认</h2>
+        <p data-en="The parent’s message supplies a proposed budget range. The assigned advisor must verify it before planning can use it.">家长在共享沟通中提出预算区间。该提案要等待顾问确认后才能用于规划。</p>
+        <a class="action" href="#confirmed" data-en="See the advisor’s confirmation">查看顾问确认</a>
+      </div>
+      <div class="case-record">
+        <h3 data-en="Case record">个案记录</h3>
+        <dl>
+          <div><dt data-en="Proposed budget">建议预算</dt><dd class="amount">CNY 300,000–400,000</dd></div>
+          <div><dt data-en="Source">信息来源</dt><dd data-en="Parent’s message">家长消息</dd></div>
+          <div><dt data-en="Next actor">下一步负责人</dt><dd data-en="Assigned advisor">指定顾问</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="step" id="confirmed" aria-labelledby="heading-confirmed">
+      <div class="narrative">
+        <p class="state verified" data-en="Fact confirmed">事实已确认</p>
+        <h2 id="heading-confirmed" tabindex="-1" data-en="The advisor verifies the budget.">指定顾问确认，把预算写入个案</h2>
+        <p data-en="The assigned advisor verifies the proposal against the parent’s message. The case advances from revision 1 to revision 2. Planning still needs a separate start by the advisor.">指定顾问对照家长消息核验提案。个案由版本 1 推进到版本 2。规划尚未开始，需要顾问另行启动。</p>
+        <a class="action" href="#routes" data-en="See the planning result">查看规划结果</a>
+      </div>
+      <div class="case-record">
+        <h3 data-en="Confirmed fact">已确认事实</h3>
+        <dl>
+          <div><dt data-en="Planning budget">规划预算</dt><dd class="amount">CNY 300,000–400,000</dd></div>
+          <div><dt data-en="Fact version">事实版本</dt><dd>1</dd></div>
+          <div><dt data-en="Case revision">个案版本</dt><dd>1 → 2</dd></div>
+        </dl>
+        <details>
+          <summary data-en="View the original app capture (Chinese)">查看稳定版原始画面</summary>
+          <a class="capture" href="confirmed-budget.png">
+            <img src="confirmed-budget.png" width="1440" height="1000" loading="lazy" alt="稳定版个案记录中的预算、事实版本和确认人" data-en-alt="Stable release case record showing the confirmed budget, fact version and verifier">
+          </a>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" id="routes" aria-labelledby="heading-routes">
+      <div class="narrative">
+        <p class="state pending" data-en="Ready for advisor review">待顾问审核</p>
+        <h2 id="heading-routes" tabindex="-1" data-en="One budget, three route outcomes.">同一个预算，三种路线结果</h2>
+        <p data-en="The advisor starts planning with the verified facts and reviews the route evidence. The family gets a decision receipt only after the advisor’s review and the parent’s explicit choice.">顾问主动启动规划，按确认后的预算检查路线证据。顾问审核、家长明确选择后才有回执。</p>
+        <a class="action" href="#receipt" data-en="See the receipt after family confirmation">查看家庭确认后的回执</a>
+      </div>
+      <div class="case-record">
+        <h3 data-en="Comparison for this case">本案路线比较</h3>
+        <ul class="route-list">
+          <li><strong data-en="Australia">澳大利亚</strong><span class="verified" data-en="Recommended with a budget condition">在预算条件下推荐</span></li>
+          <li><strong data-en="Japan">日本</strong><span class="pending" data-en="Conditional alternative">有条件备选</span></li>
+          <li><strong data-en="Malaysia">马来西亚</strong><span class="blocked" data-en="Currently unavailable">暂不可选</span></li>
+        </ul>
+        <details>
+          <summary data-en="View the original app capture (Chinese)">查看稳定版原始画面</summary>
+          <a class="capture" href="advisor-review.png">
+            <img src="advisor-review.png" width="1440" height="1000" loading="lazy" alt="稳定版顾问审核界面的三个国家路线和审核条件" data-en-alt="Stable release advisor review showing all three routes and eligibility">
+          </a>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" id="receipt" aria-labelledby="heading-receipt">
+      <div class="narrative">
+        <p class="state verified" data-en="Family choice recorded">家庭选择已留痕</p>
+        <h2 id="heading-receipt" tabindex="-1" data-en="The decision travels with the case.">家庭确认，带着回执进入执行</h2>
+        <p data-en="The family chooses Australia and accepts the budget flexibility trade-off. The receipt records the choice and dates so the same case can continue into execution.">家庭选择澳大利亚并接受预算弹性取舍。回执和行动日期随原个案进入执行。</p>
+        <a class="action" href="#paused" data-en="See what happened when execution was blocked">查看执行受阻后发生了什么</a>
+      </div>
+      <div class="case-record">
+        <h3 data-en="Family decision receipt">家庭决定回执</h3>
+        <dl>
+          <div><dt data-en="Accepted budget">家庭接受的预算</dt><dd class="amount">CNY 305,500–400,000</dd></div>
+          <div><dt data-en="Intake">入学批次</dt><dd>2027-02</dd></div>
+          <div><dt data-en="First checkpoint">第一项检查点</dt><dd data-en="Document preparation · Student · 2026-09-01">材料准备 · 学生 · 2026-09-01</dd></div>
+        </dl>
+        <details>
+          <summary data-en="View the original app capture (Chinese)">查看稳定版原始画面</summary>
+          <a class="capture" href="decision-receipt.png">
+            <img src="decision-receipt.png" width="1440" height="1000" loading="lazy" alt="稳定版家庭决定回执及四个行动日期" data-en-alt="Stable release family decision receipt and four action dates">
+          </a>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" id="paused" aria-labelledby="heading-paused">
+      <div class="narrative">
+        <p class="state blocked" data-en="Execution paused for reassessment">执行暂停 · 待重评</p>
+        <h2 id="heading-paused" tabindex="-1" data-en="Document preparation is blocked. Execution is paused.">材料准备受阻，当前执行暂停</h2>
+        <p data-en="The advisor accepts the blocked checkpoint as a reason for reassessment. The family’s decision and previous execution record remain available. A future advisor workflow requires separate authorization.">顾问接受阻塞为重评触发条件。原家庭决定和执行记录仍可回读。后续顾问流程需要另行授权。</p>
+        <a class="action" href="#proposal" data-en="Start the replay again">从预算提案重新回放</a>
+      </div>
+      <div class="case-record">
+        <h3 data-en="Reassessment handoff">重新评估交接</h3>
+        <dl>
+          <div><dt data-en="Blocked checkpoint">阻塞检查点</dt><dd data-en="Document preparation · Student · 2026-09-01">材料准备 · 学生 · 2026-09-01</dd></div>
+          <div><dt data-en="Previous receipt">保留的家庭回执</dt><dd class="amount">CNY 305,500–400,000</dd></div>
+          <div><dt data-en="Next responsibility">下一步责任</dt><dd data-en="Advisor reassessment · Awaiting separate authorization">顾问重评 · 等待另行授权</dd></div>
+        </dl>
+        <details>
+          <summary data-en="View the original app capture (Chinese)">查看稳定版原始画面</summary>
+          <a class="capture" href="reassessment.png">
+            <img src="reassessment.png" width="1440" height="1000" loading="lazy" alt="稳定版同一个案的阻塞检查点与重新评估交接" data-en-alt="Stable release blocked checkpoint and reassessment handoff for the same case">
+          </a>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <p data-en="This replay uses real app captures of one locally run synthetic case from the published v0.1.6 release. Selecting a step opens the corresponding recorded state.">回放使用 v0.1.6 发布版在本地实跑同一合成个案的原始截图。点击步骤只查看对应记录。</p>
+      <a href="https://github.com/iTao-AI/night-voyager/blob/v0.1.6/docs/operations/collaboration-walkthrough.md" data-en="Run the complete local walkthrough">运行完整本地走查</a>
+    </footer>
+  </main>
+</body>
+</html>
