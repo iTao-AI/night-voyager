@@ -12,6 +12,13 @@ from urllib.parse import unquote
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+
+def _docs_readme_with_archive() -> str:
+    root_text = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
+    assert "reference/release-history-and-boundaries.md" in root_text
+    archive_text = (ROOT / "docs/reference/release-history-and-boundaries.md").read_text(encoding="utf-8")
+    return root_text + "\n" + archive_text
+
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 CURRENT_SLICE_0_STATUS = (
     "Slice 0 permanently ended as local `evaluation_invalid` safe stop; no "
@@ -722,7 +729,7 @@ def test_pr_body_contract_keeps_verified_delivery_separate_from_documentation_fa
 
 
 def test_current_documentation_release_and_planning_boundaries_do_not_drift() -> None:
-    docs_index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    docs_index = _docs_readme_with_archive()
     assert "DRA closure was released in v0.1.1" in docs_index
     assert "collaboration PR A, versioned Skill PR B" in docs_index
     assert "browser walkthrough/inspector PR C are" in docs_index
@@ -869,7 +876,7 @@ def test_current_development_dependency_path_and_release_surface_do_not_regress(
 def test_current_advisor_redesign_keeps_development_and_release_boundaries() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     readme_cn = (ROOT / "README_CN.md").read_text(encoding="utf-8")
-    docs_index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    docs_index = _docs_readme_with_archive()
     plans_index = (ROOT / "docs/superpowers/README.md").read_text(encoding="utf-8")
     connected = (ROOT / "docs/operations/connected-demo.md").read_text(
         encoding="utf-8"
@@ -949,7 +956,7 @@ def test_current_dependency_and_security_truth_is_dated() -> None:
     assert "Fresh full and runtime/omit-dev npm audits report zero advisory objects" not in security
     assert "0.34.5" not in security
 
-    docs_index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    docs_index = _docs_readme_with_archive()
     assert "PR #87 is merged; hosted CI and publication cleanup are complete" in docs_index
     assert "release candidate" not in docs_index.lower()
 
@@ -1059,7 +1066,7 @@ def test_explicit_planning_start_documents_match_0009_authority() -> None:
     worker = (ROOT / "docs/operations/worker-and-sse.md").read_text(
         encoding="utf-8"
     )
-    docs_index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    docs_index = _docs_readme_with_archive()
     normalized_task_reference = " ".join(task_reference.split())
     normalized_database_roles = " ".join(database_roles.split())
     normalized_worker = " ".join(worker.split())
@@ -1102,7 +1109,7 @@ def test_fact_to_plan_status_tracks_all_three_merged_prs() -> None:
         / "docs/superpowers/plans/2026-07-22-governed-fact-to-plan-walkthrough.md"
     ).read_text(encoding="utf-8")
     index = (ROOT / "docs/superpowers/README.md").read_text(encoding="utf-8")
-    docs_index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    docs_index = _docs_readme_with_archive()
     normalized_docs_index = " ".join(docs_index.split())
 
     for filename, plan, pull_request in (
@@ -1194,7 +1201,7 @@ def test_advisor_workspace_docs_separate_current_candidate_from_release_history(
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     readme_cn = (ROOT / "README_CN.md").read_text(encoding="utf-8")
     design = (ROOT / "DESIGN.md").read_text(encoding="utf-8")
-    docs_index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    docs_index = _docs_readme_with_archive()
     storyboard = (ROOT / "docs/design/demo-storyboard.md").read_text(
         encoding="utf-8"
     )

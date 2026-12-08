@@ -1,77 +1,63 @@
-# Documentation
+# Night Voyager Documentation
 
-For current source, start with the [parent-budget revision walkthrough](operations/customer-revision-recovery.md#revise-one-confirmed-fact) and [qualified terminal recovery](operations/customer-revision-recovery.md#recover-a-qualified-failed-task): parent proposal, advisor-confirmed revision, fresh planning/review and explicit family choices with a receipt. Current source uses migration `0017`; the published v0.1.6 archive remains fixed at historical `0015`. `/` is static presentation; the connected local routes are live synthetic workflows.
+> **Release vs. Current Source**: Published stable release **`v0.1.6`** uses migration `0015` (local synthetic, provider-free, not deployed). Current **`main`** uses migration `0017`, adding parent-budget revision, controlled intake revision (`2027-02` → `2028-02`), qualified terminal task recovery, and saved reassessment handoff copy.
 
-v0.1.6 is the current local synthetic portfolio release of Night Voyager. It
-includes the governed portfolio workflow plus governed timeline execution,
-recovery/reassessment authority, reconciliation, professional presentation,
-evaluator-first DX, and bounded dependency maintenance. Start with the
-[release notes](releases/v0.1.6.md) and
-[source-archive verification guide](how-to/verify-v0.1.6-release.md). The v0.1.5
-[release notes](releases/v0.1.5.md) and [verification guide](how-to/verify-v0.1.5-release.md), the v0.1.4
-[release notes](releases/v0.1.4.md) and [verification guide](how-to/verify-v0.1.4-release.md),
-the v0.1.3
-[release notes](releases/v0.1.3.md) and [verification guide](how-to/verify-v0.1.3-release.md),
-the v0.1.2
-[release notes](releases/v0.1.2.md) and [verification guide](how-to/verify-v0.1.2-release.md),
-the v0.1.1 [release notes](releases/v0.1.1.md) and [verification guide](how-to/verify-v0.1.1-release.md),
-plus the v0.1.0 [release notes](releases/v0.1.0.md) and
-[verification guide](how-to/verify-v0.1.0-release.md), remain immutable history. M1 fixture-only
-documents remain historical visual context; current `/demo` behavior is the M5 walkthrough.
-Current complementary-evidence Slice 0 status is a permanent local `evaluation_invalid`
-safe stop: no `MkeCaptureArtifactV2`, terminal receipt, information-gain conclusion,
-candidate persistence, Slice 1/2 unlock, or successful cross-project evidence loop exists.
-PR #87 is merged; hosted CI and publication cleanup are complete; this status is included in v0.1.6.
+## 1. Start Here & Interactive Walkthroughs
 
-The current release boundary is v0.1.6, a local synthetic and provider-free portfolio release. It is published and not deployed. The release contains the reference-driven AI collaboration platform for study-abroad advisors, the connected same-Case execution continuation merged on the current default branch in PR #103, and presentation evidence. The continuation remains local synthetic and provider-free; it is included in v0.1.6 and is not deployed.
+- **Quick Start & Release Verification**: [English Quick Start](../README.md) · [中文快速开始](../README_CN.md) · [v0.1.6 Release Notes](releases/v0.1.6.md) · [v0.1.6 Source-Archive Verification](how-to/verify-v0.1.6-release.md)
+- **Connected Local Walkthroughs**:
+  - [Multi-Role Collaboration (`/demo/collaboration`)](operations/collaboration-walkthrough.md)
+  - [Connected Same-Case Demo (`/demo` → `/demo/plan?case_id=...`)](operations/connected-demo.md)
+  - [Timeline Execution & Saved Reassessment Handoff (`/demo/plan`)](operations/plan-execution-walkthrough.md) · [Timeline Execution Runbook](operations/timeline-execution.md)
+  - [Current Source: Parent-Budget Revision & Qualified Terminal Recovery](operations/customer-revision-recovery.md)
+  - [Current Source: Controlled Intake Revision](operations/controlled-intake-revision.md)
 
-The [revision UI availability repair](superpowers/specs/2026-10-03-revision-ui-availability.md) is implemented and locally verified. It improves confirmed-fact option selection, explicit role-handoff guidance and receipt readability without changing server contracts or the published release boundary. It is merged on the default branch in PR #127; this does not publish a new release.
+## 2. Authoritative Architecture, Contracts & Database Boundaries
 
-The current presentation authority is the [reference-driven presentation spec](superpowers/specs/2026-08-14-reference-driven-presentation.md) and [implementation plan](superpowers/plans/2026-08-14-reference-driven-presentation.md).
+- **Design & Projections**: [Design System](../DESIGN.md) · [Demo Storyboard](design/demo-storyboard.md) · [Route Map](design/route-map.md) · [State & Interaction Matrix](design/state-and-interaction-matrix.md) · [Projection Matrix](design/projection-matrix.md)
+- **Public Contracts**: [HTTP API v1](reference/http-api-v1.md) · [AgentTasks & Events](reference/agent-tasks-and-events.md) · [Collaboration & Confirmed Facts](reference/collaboration-and-confirmed-facts.md) · [Timeline Execution Contract](reference/timeline-execution-contract.md) · [Versioned Skills & Runtime Pins](reference/versioned-skills-and-runtime-pins.md) · [Domain & Source Manifests](reference/domain-and-source-manifests.md)
+- **Accepted Architecture Decision Records (ADRs)**:
+  - [ADR 0001 — Identity, Session & PostgreSQL Forced RLS](decisions/0001-identity-session-and-rls-boundary.md)
+  - [ADR 0002 — Deterministic Planning & Evidence Authority](decisions/0002-deterministic-planning-and-evidence-authority.md)
+  - [ADR 0003 — Advisor & Family Decision Authority](decisions/0003-advisor-family-decision-authority.md)
+  - [ADR 0004 — Durable AgentTask Authority](decisions/0004-durable-agent-task-authority.md)
+  - [ADR 0006 — Connected Demo BFF Authority](decisions/0006-connected-demo-bff-authority.md)
+  - [ADR 0008 — Governed Collaboration & Memory Authority](decisions/0008-governed-collaboration-and-memory-authority.md)
+  - [ADR 0009 — Versioned Skill Runtime Pinning](decisions/0009-versioned-skill-runtime-pinning.md)
+  - [ADR 0010 — Explicit Planning-Start Authority](decisions/0010-explicit-planning-start-authority.md)
+  - [ADR 0012 — Versioned Planning Revision Authority](decisions/0012-versioned-planning-revision-authority.md)
+  - [ADR 0013 — Governed Timeline Execution Authority](decisions/0013-governed-timeline-execution-authority.md)
+  - [ADR 0015 — Guarded Terminal Task Recovery](decisions/0015-guarded-terminal-task-recovery.md)
+  - [ADR 0016 — Controlled Intake Revision Source Pins](decisions/0016-controlled-intake-revision-source-pins.md)
+- **Operations, Security & Governance**: [Database Roles](operations/database-roles.md) · [Worker & SSE](operations/worker-and-sse.md) · [Collaboration Authority](operations/collaboration-authority.md) · [Skill Governance](operations/skill-governance.md) · [AGENTS.md](../AGENTS.md) · [CONTRIBUTING.md](../CONTRIBUTING.md) · [SECURITY.md](../SECURITY.md)
 
-The read-only [saved reassessment handoff](operations/plan-execution-walkthrough.md#read-and-copy-a-saved-handoff)
-adds specific bilingual facts and user-initiated text copy to the existing Stop.
-Its [approved spec](superpowers/specs/2026-10-07-reassessment-handoff-summary.md),
-[implementation plan](superpowers/plans/2026-10-07-reassessment-handoff-summary.md)
-and [acceptance record](evidence/reassessment-handoff-summary.md) distinguish
-frontend fixture/browser evidence from existing native projection authority.
-Hosted acceptance and publication are separate.
+## 3. Acceptance Evidence & Optional Cross-Project Integrations
 
-The controlled `2027-02` to `2028-02` intake revision has an [approved spec](superpowers/specs/2026-10-06-controlled-intake-revision.md) and [implementation plan](superpowers/plans/2026-10-06-controlled-intake-revision.md). The independent fixture, migration authority, versioned reads and UI are locally implemented, with isolated runtime-role and frontend unit verification. The persisted full decision flow is verified: direct parent consent, the actual new cost and the unchanged February timeline policy are linked in PostgreSQL. Final whole-branch review and its bounded-error fix pass are complete; the documentation minor has been corrected, with its original finding retained in the evidence record. See the [walkthrough](operations/controlled-intake-revision.md) and [acceptance evidence](evidence/controlled-intake-revision.md). The native follow-up verified application images, installed assets and runtime-role startup. The later low-cost test repair/audit is complete, including selector and exact replay regressions. The explicitly authorized third native/browser attempt passed: actual student proposal/replay, unique advisor confirmation, pack17 worker/cost, fresh approval and direct parent receipt/timeline/reload. The two earlier failures and minor comparison-density limits remain documented; owned runtime/build resources are released and no fourth attempt occurred. This opt-in workflow is available from current source and is not part of the published v0.1.6 archive; hosted acceptance is tracked separately from the local evidence. See [ADR 0016](decisions/0016-controlled-intake-revision-source-pins.md).
+- **Visual & Behavioral Acceptance Records**:
+  - [Advisor Showcase Manifest](evidence/advisor-showcase-manifest.json) · [Portfolio Entry Capture](assets/night-voyager-portfolio-entry.png)
+  - [Saved Reassessment Handoff Evidence](evidence/reassessment-handoff-summary.md)
+  - [Customer Revision Recovery Evidence](evidence/customer-revision-recovery.md)
+  - [Controlled Intake Revision Evidence](evidence/controlled-intake-revision.md)
+- **Optional Read-Only MKE Compatibility (M4B — not connected to `/demo`)**:
+  - [MKE Consumer Reference](reference/mke-readonly-consumer.md) · [MKE Candidate Proof Runbook](operations/mke-candidate-proof.md) · [ADR 0005](decisions/0005-mke-readonly-evidence-boundary.md) (all projections remain `UNTRUSTED_CANDIDATE`)
+- **Optional Governed DRA Consumer (not connected to `/demo`)**:
+  - [DRA Governed Evidence Reference](reference/dra-governed-evidence.md) · [DRA Consumer Proof Runbook](operations/dra-consumer-proof.md) · [ADR 0007](decisions/0007-dra-governed-mixed-evidence-boundary.md) · [ADR 0011](decisions/0011-dra-v0-1-6-live-consumer-boundary.md) (deterministic local closure; earlier 25/83-row live attempts stopped before import with zero cited rows)
 
-- Connected same-Case plan execution continuation v1: [Approved design](superpowers/specs/2026-08-28-connected-same-case-plan-execution-continuation-design.md) and [implementation plan](superpowers/plans/2026-08-28-connected-same-case-plan-execution-continuation.md); merged on the current default branch in PR #103; local synthetic and provider-free; included in v0.1.6; not deployed. The existing bare `/demo/plan` Happy and `?scenario=blocked` scenarios remain independent.
+## 4. Historical Process & Release Archive
 
-- Evaluators: use the Docker-only sequence in the [English quick start](../README.md) or [中文快速开始](../README_CN.md).
-- Portfolio reviewers: open `/` for the static Chinese-default advisor workspace, then use the four canonical [advisor showcase frames](evidence/advisor-showcase-manifest.json) for the overview, connected normal path, blocked recovery, and mobile workspace. The connected same-Case proof continues from its receipt and TimelinePlan through `/demo/plan?case_id=<case_id>`; bare `/demo/plan` remains an independent deterministic execution scenario. Historical long captures remain retained for detailed proof and context. Semantic assertions remain authority; screenshots are review evidence, not functional authority.
-- Interviewers: begin the connected same-Case proof at `/demo/collaboration` with the [collaboration runbook](operations/collaboration-walkthrough.md), continue through `/demo` and the case-scoped execution route with the [connected runbook](operations/connected-demo.md), or inspect the separately seeded Happy/Blocked execution scenario at bare `/demo/plan` with the [execution runbook](operations/plan-execution-walkthrough.md). The four routes share one reference-driven advisor workspace presentation and must not be treated as production.
-- Timeline-execution reviewers: use the case-scoped `/demo/plan?case_id=<case_id>` continuation or the independent bare `/demo/plan` vertical with the [execution runbook](operations/timeline-execution.md), [complete walkthrough](operations/plan-execution-walkthrough.md), [contract reference](reference/timeline-execution-contract.md), and [ADR 0013](decisions/0013-governed-timeline-execution-authority.md). The merged continuation adds no migration or mutation authority; v0.1.6 remains the current local release boundary.
-- Contributors: follow the [change-to-test matrix and guardrails](../CONTRIBUTING.md).
-- Customer revision/recovery reviewers: inspect the [approved design](superpowers/specs/2026-10-01-customer-revision-recovery.md), [completed local plan](superpowers/plans/2026-10-01-customer-revision-recovery.md), [ADR 0015](decisions/0015-guarded-terminal-task-recovery.md), [Task contract](reference/agent-tasks-and-events.md) and [connected recovery runbook](operations/connected-demo.md). Tasks 1–3 are locally implemented and independently reviewed; that work introduced migration `0016`; current source uses `0017`. Task 4 native/Compose/browser acceptance, final branch review and owner acceptance are complete locally; follow the [customer walkthrough](operations/customer-revision-recovery.md) and [acceptance evidence](evidence/customer-revision-recovery.md). These current changes are not a new published release. Use a fresh, unused pilot project/volume: this unreleased `0016` seeds initial budget lineage and does not backfill old-installed `0016` or country-only/evolved Cases. Preserve existing volumes; the runbook explains the fresh-pilot boundary.
-- Planning-history reviewers: use the [approved specs and plans status index](superpowers/README.md) to distinguish implemented, approved-but-not-implemented, historical, and superseded work from current runtime authority.
-- Design and domain reviewers: inspect the connected [demo storyboard](design/demo-storyboard.md), [route map](design/route-map.md), [state and interaction matrix](design/state-and-interaction-matrix.md), [projection matrix](design/projection-matrix.md), and current [domain and source-manifest reference](reference/domain-and-source-manifests.md).
-- Maintainers: apply the [security policy](../SECURITY.md), CI gates, release verifier, and public-hygiene proof.
-- Database reviewers: run `make db-check`, then inspect the [identity/RLS ADR](decisions/0001-identity-session-and-rls-boundary.md), [deterministic planning ADR](decisions/0002-deterministic-planning-and-evidence-authority.md), [advisor/family ADR](decisions/0003-advisor-family-decision-authority.md), [durable task ADR](decisions/0004-durable-agent-task-authority.md), [explicit planning-start ADR](decisions/0010-explicit-planning-start-authority.md), [DRA v0.1.6 live consumer ADR](decisions/0011-dra-v0-1-6-live-consumer-boundary.md), [timeline execution ADR](decisions/0013-governed-timeline-execution-authority.md), [HTTP contract](reference/http-api-v1.md), [AgentTask/event reference](reference/agent-tasks-and-events.md), [role operations](operations/database-roles.md), and [worker/SSE operations](operations/worker-and-sse.md).
-- MKE compatibility reviewers: inspect the [consumer reference](reference/mke-readonly-consumer.md), [candidate proof runbook](operations/mke-candidate-proof.md), [M4B design](superpowers/specs/2026-07-13-m4b-mke-readonly-consumer-design.md), [implementation plan](superpowers/plans/2026-07-13-m4b-mke-readonly-consumer.md), and [MKE Evidence boundary ADR](decisions/0005-mke-readonly-evidence-boundary.md). M4B is implemented as an optional local synthetic read-only proof; every result remains `UNTRUSTED_CANDIDATE`, and no `PlanningAdapter` or product path is connected.
-- DRA integration reviewers: inspect the [governed evidence reference](reference/dra-governed-evidence.md), [consumer proof runbook](operations/dra-consumer-proof.md), [governed mixed authority ADR](decisions/0007-dra-governed-mixed-evidence-boundary.md), [DRA live-consumer ADR and current strict correction](decisions/0011-dra-v0-1-6-live-consumer-boundary.md), [approved governed-live design](superpowers/specs/2026-07-25-dra-v0-1-6-governed-live-closure-design.md), [approved strict revision design](superpowers/specs/2026-07-27-dra-strict-revision-lineage-design.md), and the [strict-consumer PR 1 plan](superpowers/plans/2026-07-27-dra-strict-consumer-pr-1-implementation-plan.md). PR A, PR B, PR C, and strict-consumer PR 1 are implemented provider-free. New strict work pins the exact post-release DRA commit and `generic-strict-citation@1`; it does not claim that capability is included in DRA v0.1.6. DRA remains optional, imported results begin as `UNTRUSTED_CANDIDATE`, and the existing connected synthetic `/demo` remains unchanged by DRA integration. Two bounded live attempts stopped before candidate import with 25 and 83 same-run Evidence rows, all `uncited`; no third provider attempt is authorized and strict live acceptance remains incomplete.
-- Planning-revision reviewers: inspect [ADR 0012](decisions/0012-versioned-planning-revision-authority.md), the [current design](superpowers/specs/2026-07-27-dra-strict-revision-lineage-design.md), [PR 3 plan](superpowers/plans/2026-07-27-planning-revision-journey-pr-3-implementation-plan.md), [state matrix](design/state-and-interaction-matrix.md), and [connected runbook](operations/connected-demo.md). PR 1, PR 2, and PR 3 are released in v0.1.4 as controlled provider-free evidence. The two prior 25 and 83 row attempts retain zero cited rows; no third provider attempt occurred, and strict live acceptance remains incomplete.
-- Collaboration-core reviewers: inspect the [governed collaboration and confirmed-fact reference](reference/collaboration-and-confirmed-facts.md), [authority operations](operations/collaboration-authority.md), [browser walkthrough](operations/collaboration-walkthrough.md), accepted [ADR 0008](decisions/0008-governed-collaboration-and-memory-authority.md), [Governed Collaboration Core v1 design](superpowers/specs/2026-07-16-governed-collaboration-core-design.md), [PR A implementation plan](superpowers/plans/2026-07-16-governed-conversation-memory-authority.md), and [PR C implementation plan](superpowers/plans/2026-07-16-collaboration-walkthrough-and-inspector.md). PR A and PR C are released in v0.1.2 as authority and browser layers.
-- Versioned-Skill reviewers: inspect [Versioned Skills and runtime pins](reference/versioned-skills-and-runtime-pins.md), [Skill governance operations](operations/skill-governance.md), accepted [ADR 0009](decisions/0009-versioned-skill-runtime-pinning.md), and the [PR B implementation plan](superpowers/plans/2026-07-16-versioned-skill-runtime-pinning.md). PR B is released in v0.1.2, and PR C implements the read-only server-projected inspector; live-provider execution remains separately authorized.
-- Fact-to-plan reviewers: inspect the approved [Governed Fact-to-Plan Closure design](superpowers/specs/2026-07-22-governed-fact-to-plan-closure-design.md), accepted [explicit planning-start ADR](decisions/0010-explicit-planning-start-authority.md), [PR 1 planning-start authority plan](superpowers/plans/2026-07-22-explicit-planning-start-authority.md), [PR 2 same-Case walkthrough plan](superpowers/plans/2026-07-22-governed-fact-to-plan-walkthrough.md), and [PR 3 Chinese-first presentation plan](superpowers/plans/2026-07-22-chinese-first-portfolio-presentation.md). They define a same-Case, explicitly authorized continuation from confirmed collaboration facts into the existing deterministic Task, Skill, SSE, advisor-review, and family-decision workflow, followed by a Chinese-default, English-switchable presentation refinement. PRs #57–#59 are released in v0.1.3. The path is local synthetic and provider-free, and does not depend on DRA or MKE.
-- High-end-entry reviewers: inspect the completed [implementation plan](superpowers/plans/2026-07-23-high-end-portfolio-entry.md), [design system](../DESIGN.md), [storyboard](design/demo-storyboard.md), [route map](design/route-map.md), and [Chromium evidence](assets/night-voyager-portfolio-entry.png). PR #60 and the route-presentation follow-up are released in v0.1.3. This work changes only the local static root and its direct proof.
-- Connected-demo reviewers: inspect the [M5 runbook](operations/connected-demo.md), [design](superpowers/specs/2026-07-14-m5-connected-advisor-family-demo-design.md), [implementation plan](superpowers/plans/2026-07-14-m5-connected-advisor-family-demo.md), [connected BFF authority ADR](decisions/0006-connected-demo-bff-authority.md), and [HTTP contract](reference/http-api-v1.md). M5 is implemented as a connected local synthetic walkthrough; M1 remains historical visual context.
-- Evaluators do not need MKE or candidate bytes. Contributors run `make mke-check`. Maintainers with the exact reviewed pair run `make mke-artifact-check` and `make mke-consumer-proof` using the runbook.
+> **Note**: The links below preserve approved historical specs, implementation plans, and immutable release records for auditability. Current system behavior and authoritative contracts live in code, tests, and Sections 1–3 above.
 
-M1 preserves the historical visual contract; M2 adds identity/session/RLS; M3A adds deterministic planning; M3B adds the local synthetic advisor-to-family backend proof; M4A adds a local deterministic durable worker and authorized SSE replay proof; M4B adds the isolated exact-artifact MKE compatibility proof; M5 connects the synthetic `/demo` through the explicit BFF to those existing authorities. Default evaluator, worker, Compose, frontend, and `/demo` remain MKE-free.
+- **Approved Specs & Plans Status Index**: [superpowers/README.md](superpowers/README.md)
+- **Full PR Lineage & Boundary Archive**: [reference/release-history-and-boundaries.md](reference/release-history-and-boundaries.md)
 
-The deterministic governed mixed-evidence DRA closure was released in v0.1.1. The
-provider-free DRA v0.1.6 PR A/B/C closure and strict-consumer PR 1 prerequisite
-are released in v0.1.4 as Night Voyager-owned consumer evidence;
-strict live acceptance remains incomplete. Governed
-collaboration PR A, versioned Skill PR B, and browser walkthrough/inspector PR C are
-released in v0.1.2 as Governed Collaboration Core v1. The two bounded DRA attempts
-remain failed pre-import history, and no third provider attempt is authorized.
-Fact-to-plan PRs #57–#59, the
-high-end root PR #60, route presentation polish PR #61, and Next.js security patch
-PR #62 are released in v0.1.3 without changing deployment or provider status.
-Planning-revision PR 2 and PR 3 are released in v0.1.4 as controlled
-provider-free evidence.
+<details>
+<summary>Immutable Historical Releases (v0.1.0 – v0.1.5)</summary>
+
+- [v0.1.5 Release Notes](releases/v0.1.5.md) · [Verification Guide](how-to/verify-v0.1.5-release.md)
+- [v0.1.4 Release Notes](releases/v0.1.4.md) · [Verification Guide](how-to/verify-v0.1.4-release.md)
+- [v0.1.3 Release Notes](releases/v0.1.3.md) · [Verification Guide](how-to/verify-v0.1.3-release.md)
+- [v0.1.2 Release Notes](releases/v0.1.2.md) · [Verification Guide](how-to/verify-v0.1.2-release.md)
+- [v0.1.1 Release Notes](releases/v0.1.1.md) · [Verification Guide](how-to/verify-v0.1.1-release.md)
+- [v0.1.0 Release Notes](releases/v0.1.0.md) · [Verification Guide](how-to/verify-v0.1.0-release.md)
+
+</details>

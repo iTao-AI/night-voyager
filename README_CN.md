@@ -1,6 +1,6 @@
 # Night Voyager
 
-[English](README.md) · [交互式个案回放](https://itao-ai.github.io/night-voyager/) · [稳定版 v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [文档索引](docs/README.md)
+[English](README.md) | 简体中文 · [双语交互回放](https://itao-ai.github.io/night-voyager/) · [文档地图](docs/README.md) · [稳定版 v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6)
 
 Night Voyager 帮助留学顾问比较路线、说清取舍，并将家庭确认的选择落实为有责任人和日期的行动计划。
 
@@ -155,34 +155,22 @@ publication cleanup 已完成。
 
 ## 合成与本地边界
 
-- v0.1.6 是 local synthetic portfolio release，在既有 portfolio workflow 上发布 governed timeline execution、recovery/reassessment authority、reconciliation、professional evaluator-facing presentation 与 connected same-Case continuation；仍未部署，也不代表 production deployment 或 production tenancy。
-- 仓库不包含真实学生记录，也不宣称录取结果、真实用户、SLA、可用性或业务收益。
-- worker 与 SSE 仅提供 deterministic local proof，不代表 distributed high availability。
-- Live DRA、OpenClaw、remote provider、消息通道与 product-path MKE 均未连接。Deterministic offline DRA candidate import、atomic promotion 与 governed mixed PlanningRun generation 已在本地实现。两次分别授权的 bounded live attempt 返回了 25 与 83 条 same-run Evidence，全部为 `uncited`，并都在 candidate import 前停止。第三次 provider attempt 未获授权；strict live acceptance 仍不完整。M4B 仍是 optional read-only compatibility adapter，所有投影保持 `UNTRUSTED_CANDIDATE`。
-- Planning-revision PR 1、PR 2、PR 3 已在 v0.1.4 作为 controlled provider-free evidence 发布。它保留 25 and 83 row 失败尝试为 zero cited rows；strict live acceptance remains incomplete，且 no third provider attempt。
-- Governed collaboration PR A、versioned Skill governance PR B 与 browser walkthrough/inspector PR C 已在 v0.1.2 作为 local synthetic capability 发布。`/demo/collaboration` 本身不创建 `AgentTask`；只有 same-Case handoff 后在 `/demo` 执行显式 action，才会启动既有 governed planning path。
-- v0.1.6 不新增 live provider、production deployment、distributed HA、SLA、真实学生数据、真实学校覆盖、顾问团队采用、录取结果或 business-benefit claim。
-- Governed timeline-execution PR A/B/C 只作为 local synthetic、provider-free
-  evidence 发布；不宣称 deployment、live provider、real user 或 outcome。
+- **本地合成演示版本**：`v0.1.6`（migration `0015`；当前 `main` 源码使用 `0017`）在本地基于合成数据与确定性适配器运行，不包含真实学生记录，不代表线上生产部署、SLA 或真实录取结果。
+- **确定性本地 Worker 与 SSE**：任务队列与 SSE 回放仅作本地确定性验证，不代表分布式高可用。
+- **可选跨项目只读适配**：默认 `/demo` 路径未连接线上 DRA、MKE、OpenClaw 或远程模型；离线 DRA 候选导入与 MKE 只读适配（输出保持 `UNTRUSTED_CANDIDATE`）均作为隔离能力独立验证，详见 [文档地图](docs/README.md)。
 
-## Milestone 与历史
+## 版本发布与文档导航
 
-- [v0.1.6 release notes](docs/releases/v0.1.6.md)
-- [v0.1.5 historical release notes](docs/releases/v0.1.5.md)
-- [v0.1.4 historical release notes](docs/releases/v0.1.4.md)
-- [v0.1.3 历史 release notes](docs/releases/v0.1.3.md)
-- [v0.1.2 历史 release notes](docs/releases/v0.1.2.md)
-- [v0.1.1 历史 release notes](docs/releases/v0.1.1.md)
-- [v0.1.0 历史 release notes](docs/releases/v0.1.0.md)
-- [架构与 milestone 历史](DESIGN.md)
-- [文档索引](docs/README.md)
-- [Connected demo storyboard](docs/design/demo-storyboard.md)
-- M5 connected advisor-to-family demo 已实现为 [runbook](docs/operations/connected-demo.md)所述的 local synthetic walkthrough。
-- [M4B optional read-only MKE candidate proof](docs/operations/mke-candidate-proof.md)；输出保持 `UNTRUSTED_CANDIDATE`。
-- [Governed DRA mixed-evidence proof](docs/operations/dra-consumer-proof.md)；candidate import、atomic human promotion 与 governed mixed PlanningRun generation 已形成 deterministic local closure，connected synthetic `/demo` 保持不变。
-- [Governed collaboration 与 confirmed-fact reference](docs/reference/collaboration-and-confirmed-facts.md)、[authority runbook](docs/operations/collaboration-authority.md)及 [browser walkthrough](docs/operations/collaboration-walkthrough.md)；PR A 与 PR C 已在 v0.1.2 作为 authority 与 presentation layer 发布。
-- [Versioned Skills 与 runtime pins](docs/reference/versioned-skills-and-runtime-pins.md)及 [Skill governance runbook](docs/operations/skill-governance.md)；PR B 已在 v0.1.2 发布，PR C 已实现其 read-only server projection。
-- [Governed fact-to-plan walkthrough](docs/operations/collaboration-walkthrough.md)与 [connected continuation](docs/operations/connected-demo.md)；同一 confirmed Case 现在可在本地进入显式 deterministic planning，且不依赖 provider。
+- [文档地图](docs/README.md) · [架构与里程碑](DESIGN.md) · [版本化规划权威 (ADR 0012)](docs/decisions/0012-versioned-planning-revision-authority.md) · [v0.1.6 发布说明](docs/releases/v0.1.6.md) · [研发规范 (AGENTS.md)](AGENTS.md)
+
+<details>
+<summary>历史版本记录（v0.1.0 – v0.1.5）与深度走查入口</summary>
+
+- [v0.1.5](docs/releases/v0.1.5.md) · [v0.1.4](docs/releases/v0.1.4.md) · [v0.1.3](docs/releases/v0.1.3.md) · [v0.1.2](docs/releases/v0.1.2.md) · [v0.1.1](docs/releases/v0.1.1.md) · [v0.1.0](docs/releases/v0.1.0.md)
+- [Connected demo storyboard](docs/design/demo-storyboard.md) · [同 Case 联通运行手册](docs/operations/connected-demo.md) · [多角色协作走查](docs/operations/collaboration-walkthrough.md)
+- [MKE 只读候选证明](docs/operations/mke-candidate-proof.md) · [DRA 混合证据证明](docs/operations/dra-consumer-proof.md) · [版本化 Skills 契约](docs/reference/versioned-skills-and-runtime-pins.md)
+
+</details>
 
 ## Contributor 路径
 
