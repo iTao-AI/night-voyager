@@ -1,6 +1,6 @@
 # Night Voyager
 
-[English](README.md) · [交互式个案回放](https://itao-ai.github.io/night-voyager/) · [稳定版 v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [文档索引](docs/README.md)
+[English](README.md) | 简体中文 · [双语交互回放](https://itao-ai.github.io/night-voyager/) · [文档地图](docs/README.md) · [稳定版 v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6)
 
 Night Voyager 帮助留学顾问比较路线、说清取舍，并将家庭确认的选择落实为有责任人和日期的行动计划。
 
@@ -198,7 +198,7 @@ make dra-check
 make mke-check
 ```
 
-更多信息见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [SECURITY.md](SECURITY.md)。
+更多信息见 [AGENTS.md](AGENTS.md)、[ADR 0012](docs/decisions/0012-versioned-planning-revision-authority.md)、[CONTRIBUTING.md](CONTRIBUTING.md) 与 [SECURITY.md](SECURITY.md)。
 
 ## License
 

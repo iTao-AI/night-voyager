@@ -10,6 +10,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 
+def _docs_readme_with_archive() -> str:
+    root_text = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
+    assert "reference/release-history-and-boundaries.md" in root_text
+    archive_path = ROOT / "docs" / "reference" / "release-history-and-boundaries.md"
+    return root_text + "\n" + archive_path.read_text(encoding="utf-8")
+
 
 def load_verifier():
     path = ROOT / "scripts/verify_release.py"
@@ -374,7 +380,7 @@ def test_collaboration_walkthrough_is_publicly_discoverable_and_evidenced() -> N
         (ROOT / relative).read_text(encoding="utf-8")
         for relative in ("README.md", "README_CN.md")
     )
-    docs_index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    docs_index = _docs_readme_with_archive()
     assert "complete governed walkthrough" in readmes
     assert "route analysis" in readmes
     assert "collaboration-confirmed-fact.png" in readmes
@@ -395,7 +401,7 @@ def test_fact_to_plan_walkthrough_is_publicly_discoverable_and_evidenced() -> No
         (ROOT / relative).read_text(encoding="utf-8")
         for relative in ("README.md", "README_CN.md")
     )
-    docs_index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    docs_index = _docs_readme_with_archive()
     walkthrough = (
         ROOT / "docs/operations/collaboration-walkthrough.md"
     ).read_text(encoding="utf-8")

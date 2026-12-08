@@ -1,6 +1,6 @@
 # Night Voyager
 
-[简体中文](README_CN.md) · [Interactive case replay](https://itao-ai.github.io/night-voyager/?lang=en) · [Stable release v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6) · [Documentation](docs/README.md)
+English | [简体中文](README_CN.md) · [Interactive Case Replay](https://itao-ai.github.io/night-voyager/?lang=en) · [Documentation Map](docs/README.md) · [Stable Release v0.1.6](https://github.com/iTao-AI/night-voyager/releases/tag/v0.1.6)
 
 Night Voyager helps study-abroad advisors compare routes, explain the trade-offs, and carry a family's decision into a plan with named owners and dates.
 
@@ -201,7 +201,7 @@ make dra-check
 make mke-check
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). A Chinese version is available in [README_CN.md](README_CN.md).
+See [AGENTS.md](AGENTS.md), [ADR 0012](docs/decisions/0012-versioned-planning-revision-authority.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md). A Chinese version is available in [README_CN.md](README_CN.md).
 
 ## License
 
