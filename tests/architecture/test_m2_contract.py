@@ -7,11 +7,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 
-def _docs_readme_with_archive() -> str:
-    root_text = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
-    assert "reference/release-history-and-boundaries.md" in root_text
-    return root_text + "\n" + (ROOT / "docs" / "reference" / "release-history-and-boundaries.md").read_text(encoding="utf-8")
-
 
 def test_m2_dependencies_and_alembic_head_are_declared() -> None:
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))

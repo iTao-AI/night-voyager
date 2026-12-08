@@ -1,13 +1,13 @@
 # Night Voyager Documentation
 
-> **Release vs. Current Source**: Published stable release **`v0.1.6`** uses migration `0015` (local synthetic, provider-free, not deployed). Current **`main`** uses migration `0017`, adding parent-budget revision, controlled intake revision (`2027-02` → `2028-02`), qualified terminal task recovery, and saved reassessment handoff copy.
+> **Release vs. Current Source**: `v0.1.6` is the current local synthetic portfolio release of Night Voyager — a reference-driven AI collaboration platform for study-abroad advisors (migration `0015`; local synthetic, provider-free, not deployed). Current **`main`** uses migration `0017`, adding parent-budget revision, controlled intake revision (`2027-02` → `2028-02`), qualified terminal task recovery, and saved reassessment handoff copy.
 
 ## 1. Start Here & Interactive Walkthroughs
 
-- **Quick Start & Release Verification**: [English Quick Start](../README.md) · [中文快速开始](../README_CN.md) · [v0.1.6 Release Notes](releases/v0.1.6.md) · [v0.1.6 Source-Archive Verification](how-to/verify-v0.1.6-release.md)
+- **Quick Start & Release Verification**: [English Quick Start](../README.md) · [中文快速开始](../README_CN.md) · [v0.1.6 Release Notes](releases/v0.1.6.md) · [v0.1.6 source-archive verification guide](how-to/verify-v0.1.6-release.md)
 - **Connected Local Walkthroughs**:
   - [Multi-Role Collaboration (`/demo/collaboration`)](operations/collaboration-walkthrough.md)
-  - [Connected Same-Case Demo (`/demo` → `/demo/plan?case_id=...`)](operations/connected-demo.md)
+- Connected-demo reviewers: [Connected Same-Case Demo (`/demo` → `/demo/plan?case_id=...`)](operations/connected-demo.md) — M5 is implemented as a local synthetic walkthrough.
   - [Timeline Execution & Saved Reassessment Handoff (`/demo/plan`)](operations/plan-execution-walkthrough.md) · [Timeline Execution Runbook](operations/timeline-execution.md)
   - [Current Source: Parent-Budget Revision & Qualified Terminal Recovery](operations/customer-revision-recovery.md)
   - [Current Source: Controlled Intake Revision](operations/controlled-intake-revision.md)
@@ -29,7 +29,7 @@
   - [ADR 0013 — Governed Timeline Execution Authority](decisions/0013-governed-timeline-execution-authority.md)
   - [ADR 0015 — Guarded Terminal Task Recovery](decisions/0015-guarded-terminal-task-recovery.md)
   - [ADR 0016 — Controlled Intake Revision Source Pins](decisions/0016-controlled-intake-revision-source-pins.md)
-- **Operations, Security & Governance**: [Database Roles](operations/database-roles.md) · [Worker & SSE](operations/worker-and-sse.md) · [Collaboration Authority](operations/collaboration-authority.md) · [Skill Governance](operations/skill-governance.md) · [AGENTS.md](../AGENTS.md) · [CONTRIBUTING.md](../CONTRIBUTING.md) · [SECURITY.md](../SECURITY.md)
+- **Operations, Security & Governance**: run `make db-check`, then inspect [Database Roles](operations/database-roles.md) · [Worker & SSE](operations/worker-and-sse.md) · [Collaboration Authority](operations/collaboration-authority.md) · [Skill Governance](operations/skill-governance.md) · [AGENTS.md](../AGENTS.md) · [CONTRIBUTING.md](../CONTRIBUTING.md) · [SECURITY.md](../SECURITY.md)
 
 ## 3. Acceptance Evidence & Optional Cross-Project Integrations
 
@@ -41,7 +41,7 @@
 - **Optional Read-Only MKE Compatibility (M4B — not connected to `/demo`)**:
   - [MKE Consumer Reference](reference/mke-readonly-consumer.md) · [MKE Candidate Proof Runbook](operations/mke-candidate-proof.md) · [ADR 0005](decisions/0005-mke-readonly-evidence-boundary.md) (all projections remain `UNTRUSTED_CANDIDATE`)
 - **Optional Governed DRA Consumer (not connected to `/demo`)**:
-  - [DRA Governed Evidence Reference](reference/dra-governed-evidence.md) · [DRA Consumer Proof Runbook](operations/dra-consumer-proof.md) · [ADR 0007](decisions/0007-dra-governed-mixed-evidence-boundary.md) · [ADR 0011](decisions/0011-dra-v0-1-6-live-consumer-boundary.md) (deterministic local closure; earlier 25/83-row live attempts stopped before import with zero cited rows)
+  - [DRA Governed Evidence Reference](reference/dra-governed-evidence.md) · [DRA Consumer Proof Runbook](operations/dra-consumer-proof.md) · [ADR 0007](decisions/0007-dra-governed-mixed-evidence-boundary.md) · [ADR 0011](decisions/0011-dra-v0-1-6-live-consumer-boundary.md) (deterministic local closure; the existing connected synthetic `/demo` remains unchanged by DRA integration; earlier 25/83-row live attempts stopped before import with zero cited rows)
 
 ## 4. Historical Process & Release Archive
 
