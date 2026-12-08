@@ -7,6 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
 
+def _docs_readme_with_archive() -> str:
+    root_text = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
+    assert "reference/release-history-and-boundaries.md" in root_text
+    return root_text + "\n" + (ROOT / "docs" / "reference" / "release-history-and-boundaries.md").read_text(encoding="utf-8")
+
 MKE_ARTIFACT_TESTS = {
     "tests/unit/evidence_loop/test_cli_contracts.py": {
         "test_development_cli_emits_canonical_receipt",
@@ -163,7 +168,7 @@ def test_pure_boundary_has_no_optional_sdk_import_and_public_records_exist() -> 
 
 
 def test_m4b_documentation_routes_roles_and_preserves_authority_boundary() -> None:
-    index = (ROOT / "docs/README.md").read_text(encoding="utf-8")
+    index = _docs_readme_with_archive()
     reference = (ROOT / "docs/reference/mke-readonly-consumer.md").read_text(
         encoding="utf-8"
     )

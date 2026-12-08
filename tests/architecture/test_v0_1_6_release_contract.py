@@ -16,6 +16,11 @@ import pytest
 from night_voyager.api import create_app
 
 ROOT = Path(__file__).resolve().parents[2]
+
+def _docs_readme_with_archive() -> str:
+    root_text = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
+    assert "reference/release-history-and-boundaries.md" in root_text
+    return root_text + "\n" + (ROOT / "docs" / "reference" / "release-history-and-boundaries.md").read_text(encoding="utf-8")
 VERSION = "0.1.6"
 DESCRIPTION = "Evidence-grounded advisor-to-family decision workflow with durable Agent tasks"
 RELEASE_DOCUMENTS = (

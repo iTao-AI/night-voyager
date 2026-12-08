@@ -14,7 +14,7 @@
 
 ## 2. Authoritative Architecture, Contracts & Database Boundaries
 
-- **Design & Projections**: [Design System](../DESIGN.md) · [Demo Storyboard](design/demo-storyboard.md) · [Route Map](design/route-map.md) · [State & Interaction Matrix](design/state-and-interaction-matrix.md) · [Projection Matrix](design/projection-matrix.md)
+- **Design & Projections**: [Design System](../DESIGN.md) · connected [demo storyboard](design/demo-storyboard.md) · [Route Map](design/route-map.md) · [State & Interaction Matrix](design/state-and-interaction-matrix.md) · [Projection Matrix](design/projection-matrix.md)
 - **Public Contracts**: [HTTP API v1](reference/http-api-v1.md) · [AgentTasks & Events](reference/agent-tasks-and-events.md) · [Collaboration & Confirmed Facts](reference/collaboration-and-confirmed-facts.md) · [Timeline Execution Contract](reference/timeline-execution-contract.md) · [Versioned Skills & Runtime Pins](reference/versioned-skills-and-runtime-pins.md) · [Domain & Source Manifests](reference/domain-and-source-manifests.md)
 - **Accepted Architecture Decision Records (ADRs)**:
   - [ADR 0001 — Identity, Session & PostgreSQL Forced RLS](decisions/0001-identity-session-and-rls-boundary.md)

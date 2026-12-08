@@ -155,26 +155,39 @@ its hosted CI and publication cleanup are complete.
 
 `make doctor` checks Docker, Compose capability, local ports, at least 5 GiB on the host project filesystem, and at least 8 GiB on the Docker VM filesystem. Operators may override only the Docker VM threshold with `NIGHT_VOYAGER_DOCKER_MINIMUM_KB`; the check fails closed and never removes Docker resources. `make demo` migrates and seeds a fresh synthetic stack. `make proof` verifies configuration, public hygiene, and an isolated installed wheel without requiring host Python, uv, Node.js, or npm. `make compose-proof` additionally exercises the browser-to-database flow in real Chromium.
 
-## Synthetic & Local Boundaries
+## Synthetic and local limits
 
-- **Local synthetic portfolio release**: `v0.1.6` (migration `0015`; current `main` uses `0017`) runs locally with synthetic data and deterministic adapters — not a hosted production deployment, multi-tenant SLA, or admissions-outcome claim.
-- **Deterministic local worker & SSE**: Worker execution and SSE replay are verified locally and do not represent distributed high availability.
-- **Optional cross-project adapters**: Live DRA, MKE, OpenClaw, and remote LLM providers are not connected to the default `/demo` path. Offline DRA candidate import/promotion and MKE read-only proofs (`UNTRUSTED_CANDIDATE`) remain isolated local capabilities; see [Documentation Map](docs/README.md) for exact records.
+- v0.1.6 is a local synthetic portfolio release with the prior portfolio workflow plus governed timeline execution, recovery/reassessment authority, reconciliation, professional evaluator-facing presentation, and the connected same-Case continuation. It is not deployed and is not a production deployment or tenancy claim.
+- The repository contains no real student records and makes no admissions outcome, real-user, SLA, availability, or business-impact claim.
+- The worker and SSE evidence is deterministic local proof, not distributed high availability.
+- Live DRA, OpenClaw, remote providers, messaging, and product-path MKE are not connected. Deterministic offline DRA candidate import and atomic promotion are implemented locally; governed mixed PlanningRun generation is implemented locally through the existing durable worker. Two separately authorized bounded live attempts returned 25 and 83 same-run Evidence rows, all `uncited`, and both stopped before candidate import. No third provider attempt is authorized; strict live acceptance remains incomplete. M4B remains an optional read-only compatibility adapter whose projections are `UNTRUSTED_CANDIDATE`.
+- PR 1, PR 2, and PR 3 of the planning-revision work are released in v0.1.4 as controlled provider-free evidence only. They preserve the failed 25 and 83 row attempts as zero cited rows; strict live acceptance remains incomplete and there is no third provider attempt.
+- Governed collaboration PR A, versioned Skill governance PR B, and browser walkthrough/inspector PR C are released in v0.1.2 as local synthetic capabilities. `/demo/collaboration` itself creates no `AgentTask`; only the explicit action after the same-Case handoff to `/demo` starts the existing governed planning path.
+- The v0.1.6 release does not add live providers, production deployment, distributed HA, SLA, real student data, real school coverage, advisor-team adoption, admissions outcomes, or business-benefit claims.
+- Governed timeline-execution PR A/B/C is released only as local synthetic,
+  provider-free evidence; no deployment, live provider, real-user, or outcome
+  claim is made.
 
-## Releases & Documentation
+## Milestones and history
 
-- [Documentation Map](docs/README.md) · [Architecture & Milestones](DESIGN.md) · [Versioned Planning Authority (ADR 0012)](docs/decisions/0012-versioned-planning-revision-authority.md) · [v0.1.6 Release Notes](docs/releases/v0.1.6.md) · [Agent Governance (AGENTS.md)](AGENTS.md)
+- [v0.1.6 release notes](docs/releases/v0.1.6.md)
+- [v0.1.5 historical release notes](docs/releases/v0.1.5.md)
+- [v0.1.4 historical release notes](docs/releases/v0.1.4.md)
+- [v0.1.3 historical release notes](docs/releases/v0.1.3.md)
+- [v0.1.2 historical release notes](docs/releases/v0.1.2.md)
+- [v0.1.1 historical release notes](docs/releases/v0.1.1.md)
+- [v0.1.0 historical release notes](docs/releases/v0.1.0.md)
+- [Architecture and milestone history](DESIGN.md)
+- [Documentation index](docs/README.md)
+- [Connected demo storyboard](docs/design/demo-storyboard.md)
+- M5 connected advisor-to-family demo: implemented as the local synthetic walkthrough documented in the [runbook](docs/operations/connected-demo.md).
+- [M4B optional read-only MKE candidate proof](docs/operations/mke-candidate-proof.md); outputs remain `UNTRUSTED_CANDIDATE`.
+- [Governed DRA mixed-evidence proof](docs/operations/dra-consumer-proof.md); candidate import, atomic human promotion, and governed mixed PlanningRun generation are implemented as a deterministic local closure. The connected synthetic `/demo` remains unchanged.
+- [Governed collaboration and confirmed-fact reference](docs/reference/collaboration-and-confirmed-facts.md), [authority runbook](docs/operations/collaboration-authority.md), and [browser walkthrough](docs/operations/collaboration-walkthrough.md); PR A and PR C are released in v0.1.2 as authority and presentation layers.
+- [Versioned Skills and runtime pins](docs/reference/versioned-skills-and-runtime-pins.md) and [Skill governance runbook](docs/operations/skill-governance.md); PR B is released in v0.1.2, and PR C renders its read-only server projection.
+- [Governed fact-to-plan walkthrough](docs/operations/collaboration-walkthrough.md) and [connected continuation](docs/operations/connected-demo.md); the same confirmed Case now reaches explicit deterministic planning locally without a provider.
 
-<details>
-<summary>Historical Release Notes (v0.1.0 – v0.1.5) & Deep Walkthrough Links</summary>
-
-- [v0.1.5](docs/releases/v0.1.5.md) · [v0.1.4](docs/releases/v0.1.4.md) · [v0.1.3](docs/releases/v0.1.3.md) · [v0.1.2](docs/releases/v0.1.2.md) · [v0.1.1](docs/releases/v0.1.1.md) · [v0.1.0](docs/releases/v0.1.0.md)
-- [Connected demo storyboard](docs/design/demo-storyboard.md) · [Connected Runbook](docs/operations/connected-demo.md) · [Collaboration Walkthrough](docs/operations/collaboration-walkthrough.md)
-- [MKE Read-Only Proof](docs/operations/mke-candidate-proof.md) · [DRA Governed Mixed-Evidence Proof](docs/operations/dra-consumer-proof.md) · [Versioned Skills Reference](docs/reference/versioned-skills-and-runtime-pins.md)
-
-</details>
-
-## Contributor Lane
+## Contributor lane
 
 Contributors additionally need Python 3.12.13 managed by [uv](https://docs.astral.sh/uv/), Node.js 24.18.0, and npm:
 
@@ -188,7 +201,7 @@ make dra-check
 make mke-check
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). A Chinese version is available in [README_CN.md](README_CN.md).
+See [AGENTS.md](AGENTS.md), [ADR 0012](docs/decisions/0012-versioned-planning-revision-authority.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md). A Chinese version is available in [README_CN.md](README_CN.md).
 
 ## License
 
