@@ -1,6 +1,6 @@
 # Night Voyager Documentation
 
-> **Release vs. Current Source**: `v0.1.6` is the current local synthetic portfolio release of Night Voyager — a reference-driven AI collaboration platform for study-abroad advisors (migration `0015`; local synthetic, provider-free, not deployed). Current **`main`** uses migration `0017`, adding parent-budget revision, controlled intake revision (`2027-02` → `2028-02`), qualified terminal task recovery, and saved reassessment handoff copy.
+> **Release vs. Current Source**: v0.1.6 is the current local synthetic portfolio release of Night Voyager — a reference-driven AI collaboration platform for study-abroad advisors (migration `0015`; local synthetic, provider-free, not deployed). Current **`main`** uses migration `0017`, adding parent-budget revision, controlled intake revision (`2027-02` → `2028-02`), qualified terminal task recovery, and saved reassessment handoff copy.
 
 ## 1. Start Here & Interactive Walkthroughs
 
@@ -8,7 +8,7 @@
 - **Connected Local Walkthroughs**:
   - [Multi-Role Collaboration (`/demo/collaboration`)](operations/collaboration-walkthrough.md)
 - Connected-demo reviewers: [Connected Same-Case Demo (`/demo` → `/demo/plan?case_id=...`)](operations/connected-demo.md) — M5 is implemented as a local synthetic walkthrough.
-  - [Timeline Execution & Saved Reassessment Handoff (`/demo/plan`)](operations/plan-execution-walkthrough.md) · [Timeline Execution Runbook](operations/timeline-execution.md)
+  - [Timeline Execution & Saved Reassessment Handoff (`/demo/plan`)](operations/plan-execution-walkthrough.md) · [Timeline Execution Runbook](operations/timeline-execution.md) (bare `/demo/plan` remains an independent deterministic execution scenario)
   - [Current Source: Parent-Budget Revision & Qualified Terminal Recovery](operations/customer-revision-recovery.md)
   - [Current Source: Controlled Intake Revision](operations/controlled-intake-revision.md)
 
