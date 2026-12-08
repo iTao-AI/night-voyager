@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def _docs_readme_with_archive() -> str:
     root_text = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
     assert "reference/release-history-and-boundaries.md" in root_text
-    archive_text = (ROOT / "docs/reference/release-history-and-boundaries.md").read_text(encoding="utf-8")
+    archive_path = ROOT / "docs/reference/release-history-and-boundaries.md"
+    archive_text = archive_path.read_text(encoding="utf-8")
     return root_text + "\n" + archive_text
 
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
